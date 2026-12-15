@@ -73,7 +73,7 @@ The initial GitHub Actions run for this suite passed (run #48): schema/corpus va
 
 ### Limitations
 - Only random-key structural envelopes are accepted.
-- Password mode is rejected pending ADR-003.
+- Password mode remains rejected by this initial codec. Its fixed Argon2id profile is defined in ADR-013, but the KDF adapters and cross-language validation are not complete.
 - The codec performs no AEAD encryption or decryption.
 - No universal maximum size is selected.
 - Browser parity and independent format review remain outstanding.
