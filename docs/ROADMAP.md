@@ -30,6 +30,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Add Python tests for valid and invalid AES-256-GCM fixtures.
 - [x] Add GitHub Actions CI with read-only permissions and full-SHA action pins.
 - [x] Run the initial CI workflow successfully: dependency installation, vector validation, and AES-GCM primitive tests.
+- [x] Run the expanded ADR-012 parser, serializer, and transport suite successfully in [GitHub Actions run #48](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49473901756).
 - [x] Publish ADR-012 and implement the initial Python random-key envelope parser, serializer, and canonical transport codec.
 - [x] Add project-authored valid/negative envelope and transport fixtures and Python tests.
 
@@ -98,9 +99,10 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 ## Phase 4 — Python research harness
 
-**Status: Planned**
+**Status: In progress**
 
-- [ ] Create the target Python package structure and development tooling.
+- [x] Create the initial Python package structure for the format codec.
+- [ ] Complete Python package metadata and broader development tooling.
 - [ ] Create the target browser application structure and development tooling.
 - [ ] Define shared module boundaries for validation, envelope codec, key management, AEAD adapters, file handling, and error handling.
 - [ ] Keep experimental primitive research isolated from the practical encryption path.
