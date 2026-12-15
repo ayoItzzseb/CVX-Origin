@@ -1,5 +1,9 @@
 # Security Policy
 
+## Threat model
+
+The project's initial threat model is documented in [THREAT-MODEL.md](THREAT-MODEL.md). It defines research objectives and exclusions; it does not establish that CVX-1 meets them.
+
 ## Current security status
 
 CVX: Origin is an experimental cryptography research project. CVX-1 is not a completed cipher and has no established security level.
