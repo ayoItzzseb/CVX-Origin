@@ -6,8 +6,8 @@ This directory contains language-neutral fixtures shared by the planned Python a
 
 - `schema/`: JSON Schema for an individual CVX test-vector record.
 - `primitive/`: established primitive known-answer and negative tests.
-- `envelope/`: CVX binary envelope serialization and parsing fixtures.
-- `transport/`: canonical text transport fixtures.
+- `envelope/`: CVX binary envelope serialization and parsing fixtures, including malformed headers, lengths, and unsupported identifiers.
+- `transport/`: canonical and rejected Base64url text transport fixtures.
 - `negative/`: malformed, truncated, unsupported, and tampered-input fixtures.
 - `application/`: file handling, limits, cancellation, and output-publication fixtures.
 
@@ -30,3 +30,12 @@ Binary values use lowercase hexadecimal with no prefix or whitespace. Each recor
 - Password-mode fixtures must wait until the exact KDF profile is approved.
 
 The initial AES-256-GCM fixtures are a small, traceable subset of Project Wycheproof. They are not a substitute for the complete upstream corpus or independent review.
+
+
+## Initial envelope codec corpus
+
+The initial version 1 structural corpus covers the random-key mode only. It includes a valid parser fixture, a serializer known-answer fixture, and rejection fixtures for short headers, invalid magic, unknown version/suite/key mode/KDF profile, reserved password mode, flags, salt/nonce lengths, short AEAD output, truncation, trailing bytes, and oversized declared output.
+
+The transport corpus covers canonical unpadded Base64url and rejects padding, whitespace, invalid alphabet characters, non-canonical unused pad bits, empty payloads, and incorrect prefixes.
+
+These are project-authored draft-format expectations. They are not independent cryptographic known-answer vectors and do not establish that the proposed format is secure. Password mode remains unavailable while its KDF profile is reserved. The Python codec requires an explicit caller-supplied size limit; no universal project limit has been selected.
