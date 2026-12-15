@@ -114,7 +114,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Implement the initial strict random-key structural parser and serializer with shared-fixture tests.
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
 - [x] Implement the Python Argon2id research adapter with strict input validation, capability checks, fixed parameters, and single-operation concurrency control (ADR-014).
-- [ ] Verify the adapter against the pinned cryptography dependency in CI and complete dependency lock review.
+- [x] Verify the adapter against the pinned cryptography dependency in [GitHub Actions run #83](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49475402087).
+- [ ] Complete dependency lock and supply-chain review.
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [x] Add initial Python test-vector tooling and automated primitive-vector checks.
 - [x] Add initial malformed-header, length, identifier, canonical-transport, and caller-supplied size-limit tests.
