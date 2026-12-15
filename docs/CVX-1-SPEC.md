@@ -137,7 +137,16 @@ The project must avoid error behavior that leaks secret-dependent information.
 
 ## 12. Nonce and randomness requirements
 
-Nonce requirements depend on the selected AEAD construction and cannot be fixed before that construction exists. The final specification must define nonce size, generation, uniqueness requirements, collision analysis, and failure behavior.
+ADR-004 records the current prototype direction for the provisional AES-256-GCM profile:
+
+- Generate a fresh 96-bit nonce for each encryption operation using the platform CSPRNG.
+- Use newly generated or derived key material for each encrypted object, with at most one encryption invocation per key in the initial application profile.
+- In password mode, generate a fresh salt and derive a message-specific key for each encryption operation.
+- In random-key mode, generate a fresh 32-byte key for each encrypted object.
+- Do not use counters, timestamps, ordinary pseudo-random generators, or caller-supplied nonces in the initial application workflow.
+- Refuse encryption if the implementation cannot establish that it is using fresh key material.
+
+This is a conservative research direction, not a proof that collisions are impossible or a complete production policy. Recheck current NIST GCM guidance, CSPRNG assumptions, applicable usage limits, and key lifecycle behavior before freezing an implementation profile. See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md).
 
 Random values must come from a cryptographically secure random-number generator provided by the platform. General-purpose pseudo-random functions are not acceptable substitutes.
 
