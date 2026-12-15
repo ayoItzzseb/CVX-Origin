@@ -49,6 +49,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Threat model | Draft 0.1.0 |
 | Cryptographic research foundation | Draft 0.1.0 |
 | Construction-family comparison | Draft 0.1.0 |
+| Standards vs custom cryptography evaluation | Draft 0.1.0 |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -193,6 +194,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [CVX-1 threat model](docs/THREAT-MODEL.md)
 - [Cryptographic research foundation](docs/RESEARCH-FOUNDATION.md)
 - [Construction-family comparison](docs/CONSTRUCTION-COMPARISON.md)
+- [Standards vs custom cryptography evaluation](docs/STANDARDS-VS-CUSTOM.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 
