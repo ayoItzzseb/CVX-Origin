@@ -165,7 +165,21 @@ export function derivePasswordKey(password, salt, options = {}) {
       );
     });
 
-    if (signal) signal.addEventListener("abort", onAbort, { once: true });
+    worker.addEventListener("messageerror", () => {
+      finish(
+        reject,
+        new Argon2idUnavailableError("The Argon2id worker message could not be decoded."),
+      );
+    });
+
+    if (signal) {
+      signal.addEventListener("abort", onAbort, { once: true });
+      // Close the race between the initial aborted check and listener setup.
+      if (signal.aborted) {
+        onAbort();
+        return;
+      }
+    }
 
     try {
       worker.postMessage(
@@ -177,6 +191,10 @@ export function derivePasswordKey(password, salt, options = {}) {
         [passwordBytes.buffer, saltCopy.buffer],
       );
     } catch {
+      // If postMessage failed before transfer, these buffers remain attached.
+      // If transfer already occurred, the views are detached and fill may throw.
+      try { passwordBytes.fill(0); } catch {}
+      try { saltCopy.fill(0); } catch {}
       finish(
         reject,
         new Argon2idUnavailableError("The Argon2id request could not be sent."),
