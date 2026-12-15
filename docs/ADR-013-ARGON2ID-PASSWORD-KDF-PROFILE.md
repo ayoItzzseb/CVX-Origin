@@ -165,6 +165,10 @@ Passing these tests demonstrates conformance to the published cases only. It is 
 
 The Python research adapter is implemented in `python/src/cvx_origin/kdf.py`. It enforces strict UTF-8 conversion, rejects empty passwords and inputs above 1,024 encoded bytes, accepts only 16-byte salts, and fixes Argon2id version 19 with 65,536 KiB memory, 3 iterations, 4 lanes, and 32-byte output. It lazily checks backend capability, fails closed when Argon2id is unavailable, and refuses overlapping in-process derivations. The shared test corpus contains one fixed-profile output cross-checked by two separate Python implementations. This is an implementation milestone, not approval to enable password mode: browser implementation, pinned-runtime CI verification, performance/resource benchmarking, full dependency lock, independent review, and cross-language vectors remain outstanding.
 
+## 10A. Python adapter implementation
+
+The Python research adapter and its validation scope are recorded in [ADR-014](ADR-014-PYTHON-ARGON2ID-ADAPTER.md). It does not enable password mode. Browser implementation, pinned-runtime CI verification, performance/resource benchmarking, a complete dependency lock, cross-language vectors, and independent review remain outstanding.
+
 ## 11. References
 
 1. **RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.** Parameter-selection guidance and Argon2id definition.  
