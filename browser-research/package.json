@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Isolated browser Argon2id research harness for CVX-Origin",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:browser": "node browser-smoke.mjs"
   },
   "devDependencies": {
     "hash-wasm": "4.13.0"
