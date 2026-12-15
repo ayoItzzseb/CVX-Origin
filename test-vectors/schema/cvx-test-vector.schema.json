@@ -43,6 +43,7 @@
         "serialize",
         "encode",
         "decode",
+        "derive",
         "validate",
         "application"
       ]
@@ -131,6 +132,12 @@
         "raw_input_hex": {
           "$ref": "#/$defs/hex"
         },
+        "password_utf8_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "salt_hex": {
+          "$ref": "#/$defs/hex"
+        },
         "parameters": {
           "type": "object"
         }
@@ -179,6 +186,9 @@
           "type": "string"
         },
         "aad_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "derived_key_hex": {
           "$ref": "#/$defs/hex"
         }
       },
