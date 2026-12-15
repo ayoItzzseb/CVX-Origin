@@ -52,11 +52,14 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
 - [x] Publish ADR-013 defining the fixed Argon2id research profile and password input policy.
 - [x] Publish ADR-014 documenting the Python Argon2id adapter implementation and its remaining activation gates.
-- [ ] Select and review a browser Argon2id implementation for ADR-013; do not silently substitute PBKDF2.
+- [x] Publish ADR-015 evaluating browser Argon2id candidates and selecting hash-wasm for a controlled prototype only.
+- [x] Evaluate browser Argon2id candidates and select hash-wasm for a controlled prototype only (ADR-015).
+- [ ] Complete dependency admission and provenance review before adding the browser package.
 - [ ] Complete enhanced review of the Python cryptography package and all relevant transitive dependencies.
-- [ ] Review and approve any browser Argon2id/WASM dependency before adding it.
+- [ ] Review and approve hash-wasm and its embedded source/license/provenance before adding it.
 - [ ] Benchmark the fixed ADR-013 profile on supported browsers and Python runtimes.
 - [ ] Implement and independently test Python/browser Argon2id adapters before enabling password mode.
+- [ ] Build a dedicated browser Worker adapter and test cancellation, concurrency, and memory behavior.
 - [x] Define the fixed research KDF parameters and password input limit in ADR-013.
 - [ ] Benchmark the fixed profile and confirm its suitability on supported devices; revise only through a new ADR if evidence requires it.
 - [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.
