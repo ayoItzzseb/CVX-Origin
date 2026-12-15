@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "id": "cvx.transport.reject.whitespace",
+  "category": "transport",
+  "algorithm": "CVX-v1-envelope-structural-codec",
+  "operation": "decode",
+  "description": "Transport decoder must reject whitespace.",
+  "provenance": {
+    "kind": "cvx",
+    "source_name": "CVX-Origin ADR-005 draft fixtures",
+    "source_url": "https://github.com/ayoItzzseb/CVX-Origin/blob/9727c4210d61d5efd6199b7fa247eaf2b5254a27/docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md",
+    "source_revision": "9727c4210d61d5efd6199b7fa247eaf2b5254a27",
+    "source_vector_id": "cvx.transport.reject.whitespace",
+    "license_or_terms": "Apache-2.0; project-authored test fixture.",
+    "imported_on": "2026-12-15",
+    "notes": "Project-authored structural test expectation; not an independent security vector."
+  },
+  "input": {
+    "transport_text": "cvx1:Q1ZYAAEB AgAAAAwAAAAAAAAAEAABAgMEBQYHCAkKC6ChoqOkpaanqKmqq6ytrq8"
+  },
+  "expected": {
+    "outcome": "reject",
+    "failure_stage": "transport_decode"
+  }
+}
