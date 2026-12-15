@@ -15,6 +15,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Select Apache License 2.0.
 - [x] Publish ADR-001 recording the recommended cryptographic direction.
 - [x] Publish ADR-002 recording the provisional AEAD/API prototype baseline.
+- [x] Publish ADR-003 recording the preferred password-KDF direction and random-key custody requirements.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -30,9 +31,12 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Compare AES-GCM and ChaCha20-Poly1305 for the browser/Python target.
 - [x] Record AES-256-GCM as the provisional first-prototype baseline.
 - [ ] Select and review exact supported Python dependency and runtime versions.
-- [ ] Evaluate password KDF options, browser support, dependency provenance, and resource bounds.
+- [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
+- [ ] Select and review a browser Argon2id implementation; do not silently substitute PBKDF2.
+- [ ] Benchmark and approve exact KDF parameters and input limits.
 - [ ] Define nonce generation, per-key usage limits, and key lifecycle.
-- [ ] Define random-key storage, backup, transfer, and recovery.
+- [x] Record CSPRNG-generated random-key requirements and user-managed custody as the initial direction.
+- [ ] Design and review random-key export, backup, and transfer workflows; recovery is not promised.
 - [ ] Decide whether large-file streaming is required and evaluate reviewed approaches.
 - [ ] Specify canonical envelope serialization and authenticated metadata.
 - [ ] Define random-key lifecycle requirements.
