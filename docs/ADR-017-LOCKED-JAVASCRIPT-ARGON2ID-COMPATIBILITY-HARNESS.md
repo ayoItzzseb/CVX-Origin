@@ -2,7 +2,7 @@
 
 **Project:** CVX: Origin  
 **Decision:** ADR-017  
-**Status:** Accepted for isolated development/test use only; browser Worker execution and production dependency approval remain blocked  
+**Status:** Accepted for isolated development/test use only; Chromium Worker test added, CI result pending; production dependency approval remains blocked  
 **Version:** 1.0  
 **Date:** 2026-12-15
 
@@ -53,11 +53,12 @@ A JavaScript known-answer test reads the exact shared fixture:
 
 It passes the fixture's raw password bytes and salt to `argon2id()` with the fixed ADR-013 parameters and checks the exact 32-byte output.
 
-The test is run in Node.js using the package's JavaScript/WASM implementation. This is a JavaScript implementation cross-check against the shared Python-derived vector; it is **not yet a browser Worker execution test**.
+The test is run in Node.js using the package's JavaScript/WASM implementation. The repository also includes a headless Chromium smoke test that serves the source locally and executes the actual module Worker. The smoke test checks the Worker result against the same fixture. It is run separately from the Node.js known-answer test.
 
 The CI workflow runs:
 - `npm ci --ignore-scripts --no-audit --no-fund --prefix browser-research`
 - `npm test --prefix browser-research`
+- `npm run test:browser --prefix browser-research` (requires Chromium/Chrome)
 
 ## 5. Scope and dependency boundary
 
@@ -92,7 +93,8 @@ The Worker source still requires a real browser bundling/serving path to resolve
 - [x] Run the harness in GitHub Actions.
 - [ ] Independently download and recompute the npm tarball digest.
 - [ ] Complete embedded-source license and attribution review.
-- [ ] Build and execute the Worker in real browsers.
+- [x] Add a headless Chromium test that executes the actual module Worker against the shared vector.
+- [ ] Confirm the Chromium test passes in GitHub Actions and expand coverage to other supported browsers.
 - [ ] Verify Python/browser Worker output equality.
 - [ ] Measure memory, latency, cancellation, and repeated use.
 - [ ] Obtain independent implementation review before any activation.
