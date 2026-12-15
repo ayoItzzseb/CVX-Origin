@@ -55,6 +55,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Password KDF/key-management ADR-003 | Accepted research direction; exact profile and implementation remain open |
 | Nonce lifecycle ADR-004 | Accepted conservative prototype direction; implementation remains open |
 | Message envelope ADR-005 | Accepted draft binary and text envelope direction; validation remains open |
+| File handling ADR-006 | Accepted research direction; bounded single-shot prototype first, streaming deferred |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -80,9 +81,11 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 
 The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track.
 
-ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 records Argon2id as the preferred password-KDF candidate, subject to a reviewed browser implementation and parameter benchmarking; PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. Exact KDF parameters, browser dependency, key backup/transfer workflow, large-file streaming, and envelope encoding remain open. ADR-004 records a conservative prototype direction: fresh 96-bit CSPRNG nonces and one encryption operation per generated key, with a fresh key for every encrypted object. These are research decisions, not production security approval.
+ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 records Argon2id as the preferred password-KDF candidate, subject to a reviewed browser implementation and parameter benchmarking; PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. Exact KDF parameters, browser dependency, key backup/transfer workflow, large-file streaming, and envelope encoding remain open. ADR-004 records a conservative prototype direction: fresh 96-bit CSPRNG nonces and one encryption operation per generated key, with a fresh key for every encrypted object.
 
-See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md) and [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md) for the recorded decisions.
+ADR-006 records the initial file-handling direction: bounded single-shot AES-256-GCM file operations only, with the maximum size set after browser/Python memory testing. CVX will not invent its own chunked AES-GCM format. A future streaming mode requires a separately reviewed Streaming AEAD construction and compatible, maintained implementations. Decryption output must be staged and published only after the complete operation succeeds. These are research decisions, not production security approval.
+
+See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), and [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for the recorded decisions.
 
 The proposed system separates independently testable components:
 
@@ -91,13 +94,12 @@ The proposed system separates independently testable components:
 - **Practical encryption:** evaluate established AEAD implementations.
 - **Experimental core:** research an original construction separately; it is not approved for real-data protection.
 - **Serialization:** define a versioned, unambiguous message envelope.
+- **File handling:** preserve raw bytes, enforce measured size limits, and stage outputs until authentication succeeds.
 - **Implementations:** keep the Python and JavaScript implementations behaviorally consistent.
-
-See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md) for the recorded rationale and unresolved decisions.
 
 ## Message format concept
 
-The proposed version 1 text form is `cvx1:` followed by unpadded Base64url encoding of the binary envelope. The binary layout, identifiers, lengths, and authenticated metadata are documented in [ADR-005](docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md) and [the format proposal](docs/FORMAT.md).
+The proposed version 1 text form is `cvx1:` followed by unpadded Base64url encoding of the binary envelope. The binary layout, identifiers, lengths, and authenticated metadata are documented in [ADR-005](docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md) and [the format proposal](docs/FORMAT.md). File-handling constraints are documented separately in [ADR-006](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md).
 
 Base64url is a transport encoding, not encryption.
 
@@ -151,6 +153,7 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
     │   ├── ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md
     │   ├── ADR-004-NONCE-LIFECYCLE.md
     │   ├── ADR-005-MESSAGE-ENVELOPE-FORMAT.md
+    │   ├── ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md
     │   ├── CVX-1-SPEC.md
     │   ├── FORMAT.md
     │   ├── ROADMAP.md
@@ -193,6 +196,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [ADR-003: Password Derivation and Key Management](docs/ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md)
 - [ADR-004: Nonce Lifecycle and Per-Key Usage](docs/ADR-004-NONCE-LIFECYCLE.md)
 - [ADR-005: CVX Message Envelope Format](docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md)
+- [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
 - [Message format proposal](docs/FORMAT.md)
 - [Development roadmap](docs/ROADMAP.md)
