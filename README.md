@@ -48,6 +48,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Initial architecture proposal | Draft |
 | Threat model | Draft 0.1.0 |
 | Cryptographic research foundation | Draft 0.1.0 |
+| Construction-family comparison | Draft 0.1.0 |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -120,7 +121,7 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
 | Phase | Goal | Status |
 |---|---|---|
 | 1. Foundation | Repository, scope, specification, threat-model outline | In progress |
-| 2. Research | Study candidate constructions, assumptions, and known attacks | Planned |
+| 2. Research | Study candidate constructions, assumptions, and known attacks | In progress |
 | 3. Candidate evaluation | Compare designs and obtain specialist feedback | Planned |
 | 4. Python prototype | Build a reference harness and serialization tests | Planned |
 | 5. Browser prototype | Build a compatible local browser implementation | Planned |
@@ -191,6 +192,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [Security policy](docs/SECURITY.md)
 - [CVX-1 threat model](docs/THREAT-MODEL.md)
 - [Cryptographic research foundation](docs/RESEARCH-FOUNDATION.md)
+- [Construction-family comparison](docs/CONSTRUCTION-COMPARISON.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 
