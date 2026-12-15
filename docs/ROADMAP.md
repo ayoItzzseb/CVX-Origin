@@ -15,7 +15,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Select Apache License 2.0.
 - [x] Publish ADR-001 recording the recommended cryptographic direction.
 - [x] Publish ADR-002 recording the provisional AEAD/API prototype baseline.
-- [x] Publish ADR-003 recording the preferred password-KDF direction and random-key custody requirements.
+- [x] Publish ADR-003 recording the preferred password-KDF direction and random-key custody requirements.\n- [x] Publish ADR-004 recording the conservative nonce-generation and per-key usage direction.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -34,12 +34,12 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
 - [ ] Select and review a browser Argon2id implementation; do not silently substitute PBKDF2.
 - [ ] Benchmark and approve exact KDF parameters and input limits.
-- [ ] Define nonce generation, per-key usage limits, and key lifecycle.
+- [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.\n- [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
 - [x] Record CSPRNG-generated random-key requirements and user-managed custody as the initial direction.
 - [ ] Design and review random-key export, backup, and transfer workflows; recovery is not promised.
 - [ ] Decide whether large-file streaming is required and evaluate reviewed approaches.
 - [ ] Specify canonical envelope serialization and authenticated metadata.
-- [ ] Define random-key lifecycle requirements.
+- [x] Record fresh-key-per-object direction for the initial random-key prototype.\n- [ ] Define and test the complete random-key lifecycle and user-facing custody workflow.
 - [ ] Refine the intended security model against the threat model.
 - [ ] Study relevant known attacks and failure modes.
 - [ ] Document candidate design hypotheses only after comparative research.
