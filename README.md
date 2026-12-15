@@ -52,6 +52,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Standards vs custom cryptography evaluation | Draft 0.1.0 |
 | Cryptographic direction ADR-001 | Accepted as a research-direction recommendation |
 | AEAD/API baseline ADR-002 | Accepted provisionally for prototype planning |
+| Password KDF/key-management ADR-003 | Accepted research direction; exact profile and implementation remain open |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -77,7 +78,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 
 The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track.
 
-ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. This is not a frozen wire format or production security approval. Nonce lifecycle, password KDF, key management, large-file streaming, and exact envelope encoding remain open.
+ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 records Argon2id as the preferred password-KDF candidate, subject to a reviewed browser implementation and parameter benchmarking; PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. Exact KDF parameters, browser dependency, key backup/transfer workflow, nonce lifecycle, large-file streaming, and envelope encoding remain open. These are research decisions, not production security approval.
 
 See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md) and [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md) for the recorded decisions.
 
@@ -156,6 +157,8 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
     │       └── research_proposal.md
     ├── docs/
     │   ├── ADR-001-CRYPTOGRAPHIC-DIRECTION.md
+    │   ├── ADR-002-AEAD-IMPLEMENTATION-BASELINE.md
+    │   ├── ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md
     │   ├── CVX-1-SPEC.md
     │   ├── FORMAT.md
     │   ├── ROADMAP.md
@@ -194,6 +197,8 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 ## Documentation
 
 - [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md)
+- [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md)
+- [ADR-003: Password Derivation and Key Management](docs/ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
 - [Message format proposal](docs/FORMAT.md)
 - [Development roadmap](docs/ROADMAP.md)
