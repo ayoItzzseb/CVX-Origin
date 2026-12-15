@@ -29,6 +29,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Add a strict JSON Schema and shared corpus validator.
 - [x] Add Python tests for valid and invalid AES-256-GCM fixtures.
 - [x] Add GitHub Actions CI with read-only permissions and full-SHA action pins.
+- [x] Run the initial CI workflow successfully: dependency installation, vector validation, and AES-GCM primitive tests.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
