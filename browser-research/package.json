@@ -1,0 +1,13 @@
+{
+  "name": "@cvx-origin/browser-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated browser Argon2id research harness for CVX-Origin",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "hash-wasm": "4.13.0"
+  }
+}
