@@ -22,7 +22,7 @@ The initial parser accepts only the version 1 random-key structural profile:
 - Exact input length; no truncation or trailing bytes.
 - Caller-supplied maximum envelope size, checked before field-dependent processing.
 
-Password mode is deliberately rejected. KDF profile `0x01` remains reserved and unavailable until ADR-003 selects exact Argon2id parameters and the browser/Python implementations are reviewed. The parser must not silently enable or substitute a KDF.
+Password mode is deliberately rejected by this initial codec. KDF profile `0x01` is now defined by ADR-013, but remains unavailable until the Python/browser implementations, dependencies, test vectors, and resource behavior are reviewed. The parser must not silently enable or substitute a KDF.
 
 ### 2. Parsing and AAD
 
@@ -95,7 +95,8 @@ The initial GitHub Actions run for this suite passed (run #48): schema/corpus va
 - [x] Add Python tests that consume the shared fixtures.
 - [ ] Obtain independent review of the byte layout and parser behavior.
 - [ ] Select and document a measured application size profile.
-- [ ] Select and validate the Argon2id profile before password-mode support.
+- [x] Select the fixed Argon2id research profile in ADR-013.
+- [ ] Implement and validate both KDF adapters before password-mode support.
 - [ ] Implement the browser codec and run the same fixtures.
 - [ ] Add independently verified Python/browser byte-for-byte interoperability tests.
 - [ ] Freeze the format only after review and compatibility evidence.
