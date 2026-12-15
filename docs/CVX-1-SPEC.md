@@ -168,7 +168,7 @@ Python and JavaScript implementations must agree on:
 - Encryption and decryption results.
 - Authentication and error behavior.
 
-The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification. ADR-007 separates primitive known-answer tests, envelope/serialization tests, cross-language tests, and application behavior tests. Fixed keys and nonces may appear in deterministic test fixtures only; they must never be reused as production defaults. Password-mode vectors must wait until both implementations can consume the exact ADR-013 profile. Test success demonstrates conformance only to the tested cases, not cryptographic security.
+The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification. ADR-007 separates primitive known-answer tests, envelope/serialization tests, cross-language tests, and application behavior tests. Fixed keys and nonces may appear in deterministic test fixtures only; they must never be reused as production defaults. Password-mode vectors must wait until both implementations can consume the exact ADR-013 profile and an independent expected output has been verified. Test success demonstrates conformance only to the tested cases, not cryptographic security.
 
 ## 15. Performance, file handling, and resource limits
 
@@ -195,7 +195,7 @@ The following are intentionally unresolved:
 1. What security model and threat model should CVX target?
 2. Which browser Argon2id implementation can be admitted and supported safely and consistently for the profile defined in ADR-013?
 3. Should a separately identified PBKDF2 profile be supported for environments that cannot run the reviewed Argon2id implementation?
-4. What password byte-length limits and runtime support policy are appropriate?
+4. What supported-runtime policy and user-facing password guidance are appropriate for the fixed 1,024-byte input limit?
 5. What reviewed random-key export, backup, and transfer workflow should be provided?
 6. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
 7. What nonce requirements follow from the selected construction?
@@ -211,7 +211,7 @@ A stable version must not be declared until the design, format, test vectors, se
 
 ## 18. Compatibility and test vectors
 
-The compatibility test strategy is defined in [ADR-007](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md), and the shared record schema and corpus policy are defined in [ADR-010](ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md). The current shared corpus lives in [test-vectors/](../test-vectors/README.md) and validates individual records against [cvx-test-vector.schema.json](../test-vectors/schema/cvx-test-vector.schema.json). Python and browser implementations must independently run the published primitive and envelope vectors. Both must produce byte-identical results for deterministic inputs, decrypt the other implementation's outputs, and reject the same malformed inputs. External NIST and Wycheproof vectors test primitive/API behavior; they do not validate the CVX envelope. Password-mode vectors remain blocked until ADR-003 is finalized. No vector or successful test suite is a security proof.
+The compatibility test strategy is defined in [ADR-007](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md), and the shared record schema and corpus policy are defined in [ADR-010](ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md). The current shared corpus lives in [test-vectors/](../test-vectors/README.md) and validates individual records against [cvx-test-vector.schema.json](../test-vectors/schema/cvx-test-vector.schema.json). Python and browser implementations must independently run the published primitive and envelope vectors. Both must produce byte-identical results for deterministic inputs, decrypt the other implementation's outputs, and reject the same malformed inputs. External NIST and Wycheproof vectors test primitive/API behavior; they do not validate the CVX envelope. Password-mode vectors remain blocked until Python and browser implementations can consume the fixed ADR-013 profile and independent expected outputs are verified. No vector or successful test suite is a security proof.
 
 ## 19. Dependency and build integrity
 
@@ -223,7 +223,7 @@ The intended Python and browser architecture is defined in [ADR-009](ADR-009-IMP
 
 ## 21. Test-vector corpus status
 
-The initial corpus includes one valid and one invalid AES-256-GCM primitive fixture imported from Project Wycheproof at an immutable upstream commit, plus project-authored draft envelope and transport fixtures. A Python schema/corpus validator, AES-GCM primitive tests, a strict random-key envelope parser/serializer, canonical Base64url transport codec, and shared-fixture tests have been added. GitHub Actions runs these tests on pushes and pull requests. The current codec is structural only: it does not derive keys or encrypt/decrypt, rejects password mode pending ADR-003, and requires a caller-supplied size limit. Browser vector runners, NIST CAVP imports, independent envelope review, and cross-language tests remain pending. These tests are conformance checks for the cases included, not evidence of overall security. See the [test-vector corpus README](../test-vectors/README.md).
+The initial corpus includes one valid and one invalid AES-256-GCM primitive fixture imported from Project Wycheproof at an immutable upstream commit, plus project-authored draft envelope and transport fixtures. A Python schema/corpus validator, AES-GCM primitive tests, a strict random-key envelope parser/serializer, canonical Base64url transport codec, and shared-fixture tests have been added. GitHub Actions runs these tests on pushes and pull requests. The current codec is structural only: it does not derive keys or encrypt/decrypt, rejects password mode pending the ADR-013 implementation and review gates, and requires a caller-supplied size limit. Browser vector runners, NIST CAVP imports, independent envelope review, and cross-language tests remain pending. These tests are conformance checks for the cases included, not evidence of overall security. See the [test-vector corpus README](../test-vectors/README.md).
 
 ## 22. Automated test infrastructure
 
