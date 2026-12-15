@@ -43,7 +43,7 @@ The proposed system has the following logical boundaries:
 | Component | Responsibility | Status |
 |---|---|---|
 | Password input | Define password bytes and limits | Unresolved |
-| Password KDF | Derive cryptographic key material | Candidate: Argon2id |
+| Password KDF | Derive cryptographic key material | Argon2id preferred candidate; browser implementation and parameters unresolved |
 | Key separation | Derive independent subkeys where required | Candidate: HKDF-SHA-256 |
 | Practical encryption | Established AEAD integration | Recommended direction; algorithm/library not selected |
 | Experimental core | Original encryption construction | Research-only; not designed |
@@ -57,7 +57,9 @@ See [ADR-001: Cryptographic Direction](ADR-001-CRYPTOGRAPHIC-DIRECTION.md) for t
 
 See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md) for the provisional AES-256-GCM prototype profile and browser/Python API pairing.
 
-These decisions do not freeze the final message format, KDF, nonce lifecycle, streaming design, or production security status.
+See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the preferred Argon2id direction, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
+
+These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, streaming design, or production security status.
 
 ## 6. Research foundation
 
@@ -80,18 +82,19 @@ A candidate must be evaluated against a clearly stated security goal. Terms such
 
 ## 8. Password-based key derivation
 
-Argon2id is a candidate password-based key derivation function because it is designed to make large-scale password guessing more costly.
+Argon2id is the preferred password-KDF candidate, subject to a reviewed and interoperable implementation in both Python and the browser. The browser Web Crypto API defines PBKDF2 but does not define Argon2id as a built-in KDF. Browser Argon2id therefore requires a separately reviewed dependency, potentially WebAssembly. Python's maintained `cryptography` package documents an Argon2id API, but runtime/backend capability and supported versions must be checked.
 
-The initial research configuration discussed by the project is:
-- Salt: 16 bytes.
-- Memory: 64 MiB.
-- Iterations: 3.
-- Parallelism: 1.
-- Output length: 32 bytes.
+PBKDF2 remains an alternative for evaluation, not an automatic fallback. Any future PBKDF2 support must have an explicit identifier and separately reviewed parameters. Implementations must never silently switch KDFs based on platform capability.
 
-These are provisional research values, not a universal recommendation. They require benchmarking on supported devices, review of current guidance, parameter bounds, and denial-of-service analysis before adoption.
+The provisional password-processing direction is:
+- Encode password input as UTF-8 using one documented rule.
+- Do not trim whitespace, change case, or silently normalize Unicode.
+- Reject invalid Unicode input rather than allowing runtime-specific replacement behavior.
+- Enforce a maximum encoded password length before KDF execution.
+- Generate a fresh 16-byte salt with a platform CSPRNG for each password-encryption operation.
+- Derive 32 bytes for the provisional AES-256-GCM key profile.
 
-The specification must define password text encoding, normalization policy, maximum input length, KDF version, parameter serialization, and handling of unsupported parameters.
+No exact Argon2id memory, pass, or lane settings are approved. The previously discussed 16-byte salt, 64 MiB memory, 3 passes, 1 lane, and 32-byte output combination remains an unapproved draft. See [ADR-003](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the full decision and required work.
 
 ## 9. Key separation
 
@@ -168,12 +171,14 @@ A parser must reject unsupported or excessive resource parameters before perform
 The following are intentionally unresolved:
 
 1. What security model and threat model should CVX target?
-2. Which established AEAD algorithm and maintained libraries best fit the supported browser and Python environments?
-3. Which password KDF and parameter profile can be implemented safely and consistently?
-4. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
-5. What nonce requirements follow from the selected construction?
-6. What exact binary encoding and canonicalization rules are needed?
-7. What independent expertise is required before a release decision?
+2. Which exact Argon2id profile and browser implementation can be supported safely and consistently?
+3. Should a separately identified PBKDF2 profile be supported for environments that cannot run the reviewed Argon2id implementation?
+4. What password byte-length limits and runtime support policy are appropriate?
+5. What reviewed random-key export, backup, and transfer workflow should be provided?
+6. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
+7. What nonce requirements follow from the selected construction?
+8. What exact binary encoding and canonicalization rules are needed?
+9. What independent expertise is required before a release decision?
 
 ## 16. Versioning
 
