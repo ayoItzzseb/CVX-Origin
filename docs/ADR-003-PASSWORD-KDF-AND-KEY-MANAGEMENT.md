@@ -2,7 +2,7 @@
 
 **Project:** CVX: Origin  
 **Decision:** ADR-003  
-**Status:** Accepted research direction; implementation profile remains provisional  
+**Status:** Accepted research direction; fixed Argon2id profile selected by ADR-013; implementation remains blocked  
 **Version:** 1.0  
 **Date:** 2026-12-15
 
@@ -32,13 +32,13 @@ CVX records the following direction:
 - **Random-key mode:** generate a 32-byte key using the platform CSPRNG. The user is responsible for preserving and securely transferring it until a reviewed key-management workflow is designed.
 - **No recovery promise:** a lost password or random key cannot be recovered by CVX. The application must not imply otherwise.
 
-This is a direction, not a frozen profile. Exact Argon2id memory, pass, and lane settings are intentionally not selected in this ADR.
+This is a direction, not a frozen profile. The exact Argon2id parameters and password input policy are now selected in [ADR-013](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md). The browser dependency and implementation activation remain blocked pending review.
 
 ## 3. Password KDF evaluation
 
 ### 3.1 Argon2id
 
-Argon2id is the preferred candidate because it is memory-hard and RFC 9106 recommends it for most users. RFC 9106 describes two reference profiles, including a lower-memory option, but CVX must benchmark supported devices and define safe limits before selecting one.
+Argon2id is the preferred candidate because it is memory-hard and RFC 9106 recommends it for most users. RFC 9106 describes two recommended profiles. CVX selected its 64 MiB, 3-pass, 4-lane option for the initial research profile in ADR-013; supported-device benchmarking and implementation review are still required before activation.
 
 The Python `cryptography` documentation exposes an Argon2id KDF API. Its availability can depend on the OpenSSL version used by that installation, so runtime capability and dependency versions must be checked rather than assumed.
 
@@ -62,11 +62,11 @@ However, PBKDF2 is CPU-hard rather than memory-hard. Its availability is an inte
 
 CVX must never attempt Argon2id and silently fall back to PBKDF2 when the browser lacks support. That would make the security profile depend on the environment and could create confusing or downgrade-prone behavior.
 
-### 3.3 Parameter selection remains open
+### 3.3 Parameter selection
 
-No exact Argon2id profile is approved here. In particular, the previously discussed 16-byte salt, 64 MiB memory, 3 passes, 1 lane, and 32-byte output combination remains an unapproved draft and must not be copied into an implementation as a final setting.
+ADR-013 defines the fixed profile: Argon2id version 19, 65,536 KiB memory, 3 passes, 4 lanes, 16-byte salt, and 32-byte output. The earlier 1-lane combination is superseded and must not be used. The profile is defined for research but is not enabled until both implementations, dependencies, vectors, and resource behavior pass review.
 
-Before freezing a profile, the project must:
+Before enabling the selected profile, the project must:
 1. Compare current authoritative guidance, including RFC 9106.
 2. Benchmark realistic supported browser and Python devices.
 3. Set a minimum security profile and an explicit compatibility policy.
@@ -142,11 +142,12 @@ Key rotation, revocation, multi-recipient encryption, password changes, and reco
 
 ## 9. Required work before implementation
 
-- [ ] Select and audit a browser Argon2id implementation or document why the project cannot support it.
+- [ ] Select and audit a browser Argon2id implementation or document why the project cannot support it. See ADR-013.
 - [ ] Pin supported Python and cryptography dependency versions.
-- [ ] Benchmark candidate Argon2id profiles on supported target devices.
-- [ ] Define maximum password byte length and exact Unicode handling tests.
-- [ ] Define strict KDF profile identifiers and parameter bounds.
+- [ ] Benchmark the selected Argon2id profile on supported target devices.
+- [x] Define maximum password byte length and exact Unicode handling policy in ADR-013.
+- [ ] Add exact Unicode handling tests.
+- [x] Define fixed KDF profile ID 0x01 and parameters in ADR-013.
 - [ ] Define random-key export, backup, and transfer UX without storing or transmitting raw keys.
 - [ ] Publish cross-language KDF test vectors.
 - [ ] Add malformed-header, excessive-parameter, memory-pressure, and unsupported-profile tests.
@@ -165,5 +166,7 @@ Key rotation, revocation, multi-recipient encryption, password changes, and reco
 
 4. **NIST SP 800-132: Recommendation for Password-Based Key Derivation.** Additional reference for password-based key derivation in storage applications.  
    https://csrc.nist.gov/pubs/sp/800/132/final
+
+See [ADR-013: Argon2id Password KDF Profile](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md) for the selected fixed research profile and remaining activation gates.
 
 These references support evaluation of established KDFs. They do not certify CVX or its future implementation.
