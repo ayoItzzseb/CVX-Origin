@@ -25,7 +25,7 @@ Version 1 uses this exact field order:
 | Format version | 1 byte | 0x01 |
 | AEAD suite ID | 1 byte | 0x01 = provisional AES-256-GCM |
 | Key mode ID | 1 byte | 0x01 password; 0x02 random key |
-| KDF profile ID | 1 byte | 0x00 none; 0x01 reserved Argon2id profile |
+| KDF profile ID | 1 byte | 0x00 none; 0x01 fixed Argon2id research profile defined in ADR-013, not yet enabled |
 | Flags | 1 byte | Must be 0x00 |
 | Salt length | 1 byte | 16 in password mode; 0 in random-key mode |
 | Nonce length | 1 byte | 12 |
@@ -64,17 +64,17 @@ The Python codec currently accepts only the version 1 random-key structural prof
 
 The canonical text codec accepts only lowercase `cvx1:` plus unpadded Base64url and rejects padding, whitespace, invalid alphabet characters, non-canonical pad bits, and oversized encoded input. Binary structure is checked separately after decoding.
 
-This codec performs no key derivation, encryption, decryption, or authentication. Password mode remains rejected because the Argon2id profile is not selected. No universal size maximum is approved; callers must supply a measured limit. The current Python tests consume project-authored fixtures in [test-vectors](../test-vectors/README.md). Browser parity and independent format review remain pending.
+This codec performs no key derivation, encryption, decryption, or authentication. Password mode remains rejected even though its fixed Argon2id research profile is now defined in ADR-013; Python/browser KDF adapters, dependency review, shared vectors, and resource testing remain pending. No universal size maximum is approved; callers must supply a measured limit. The current Python tests consume project-authored fixtures in [test-vectors](../test-vectors/README.md). Browser parity and independent format review remain pending.
 
 ## 6. Important unresolved work
 
-- Exact Argon2id profile and browser dependency.
+- Browser Argon2id dependency admission, implementation, and cross-language validation for the fixed profile in ADR-013.
 - Maximum encoded and decoded message sizes.
 - Streaming and large-file support, as described in ADR-006.
 - Key export, backup, and recovery workflow.
 - Independent format review and cross-language test vectors.
 
-Password-mode KDF profile ID 0x01 is reserved and must not be enabled until ADR-003's profile and both implementations are validated. Version 1 remains a single-object envelope; ADR-006 does not authorize custom chunking or a streaming extension to this format.
+Password-mode KDF profile ID 0x01 is defined by ADR-013 but must not be enabled until both implementations, dependencies, shared vectors, and resource behavior are validated. Version 1 remains a single-object envelope; ADR-006 does not authorize custom chunking or a streaming extension to this format.
 
 ## 7. References
 
