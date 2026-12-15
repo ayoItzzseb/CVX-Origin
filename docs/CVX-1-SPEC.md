@@ -58,7 +58,7 @@ See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENT
 
 See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the preferred Argon2id direction, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
 
-See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking. See [ADR-007: Cross-Language Compatibility and Test Vector Strategy](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for layered testing, deterministic vectors, and interoperability requirements.
+See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking. See [ADR-007: Cross-Language Compatibility and Test Vector Strategy](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for layered testing, deterministic vectors, and interoperability requirements. See [ADR-008: Cryptographic Dependency and Software Supply-Chain Policy](ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md) for dependency admission, pinning, vulnerability response, browser delivery, and release-integrity requirements.
 
 These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, file-size limits, streaming design, or production security status.
 
@@ -213,7 +213,11 @@ A stable version must not be declared until the design, format, test vectors, se
 
 The compatibility test strategy is defined in [ADR-007](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md). Python and browser implementations must independently run the published primitive and envelope vectors. Both must produce byte-identical results for deterministic inputs, decrypt the other implementation's outputs, and reject the same malformed inputs. External NIST and Wycheproof vectors test primitive/API behavior; they do not validate the CVX envelope. Password-mode vectors remain blocked until ADR-003 is finalized. No vector or successful test suite is a security proof.
 
-## 19. References
+## 19. Dependency and build integrity
+
+The dependency and software supply-chain requirements are defined in [ADR-008](ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md). Cryptographic dependencies require enhanced review, including exact package identity, maintenance, licensing, advisories, transitive dependencies, API suitability, and independent test coverage. Python and browser dependencies must be pinned with ecosystem-supported integrity data. Browser runtime code must be locally bundled rather than loaded from mutable remote scripts. Before executable distribution, the project should publish an SBOM and evaluate artifact signing and build provenance. These controls are planned requirements; this specification does not claim that they are already implemented.
+
+## 20. References
 
 The project should consult current primary specifications and expert guidance, including:
 - RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.
