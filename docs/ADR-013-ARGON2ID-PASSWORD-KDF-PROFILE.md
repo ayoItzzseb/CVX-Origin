@@ -153,7 +153,8 @@ Passing these tests demonstrates conformance to the published cases only. It is 
 - [x] Define profile ID `0x01` as a fixed profile, not caller-selected parameters.
 - [ ] Review and pin the Python runtime dependency and complete transitive lock.
 - [x] Implement the Python Argon2id adapter with capability checks, strict password input validation, and single-operation concurrency control.
-- [ ] Identify and approve a browser Argon2id dependency under ADR-008, or keep browser password mode unavailable.
+- [x] Evaluate browser candidates and select hash-wasm for a controlled prototype only (ADR-015).
+- [ ] Complete ADR-008 dependency admission before adding or approving the browser package.
 - [ ] Benchmark browser and Python memory, latency, and concurrency behavior.
 - [x] Add an ADR-013 fixed-profile test vector cross-checked using Python cryptography 46.0.4 and argon2-cffi 25.1.0.
 - [ ] Re-run the vector against the pinned repository cryptography dependency in CI and independently review vector provenance.
@@ -164,6 +165,10 @@ Passing these tests demonstrates conformance to the published cases only. It is 
 ## 10A. Initial Python adapter status
 
 The Python research adapter is implemented in `python/src/cvx_origin/kdf.py`. It enforces strict UTF-8 conversion, rejects empty passwords and inputs above 1,024 encoded bytes, accepts only 16-byte salts, and fixes Argon2id version 19 with 65,536 KiB memory, 3 iterations, 4 lanes, and 32-byte output. It lazily checks backend capability, fails closed when Argon2id is unavailable, and refuses overlapping in-process derivations. The shared test corpus contains one fixed-profile output cross-checked by two separate Python implementations. This is an implementation milestone, not approval to enable password mode: browser implementation, performance/resource benchmarking, full dependency lock, independent review, and cross-language vectors remain outstanding.
+
+## 10B. Browser candidate evaluation
+
+[ADR-015](ADR-015-BROWSER-ARGON2ID-CANDIDATE-EVALUATION.md) selects hash-wasm as the preferred candidate for a controlled browser prototype only. It is not an approved runtime dependency. Package integrity, embedded-source licensing, browser Worker behavior, memory lifecycle, and cross-language validation remain outstanding.
 
 ## 10A. Python adapter implementation
 
