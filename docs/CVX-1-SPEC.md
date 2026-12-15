@@ -59,6 +59,8 @@ See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENT
 
 See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the preferred Argon2id direction, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
 
+See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range.
+
 These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, streaming design, or production security status.
 
 ## 6. Research foundation
@@ -150,7 +152,13 @@ This is a conservative research direction, not a proof that collisions are impos
 
 Random values must come from a cryptographically secure random-number generator provided by the platform. General-purpose pseudo-random functions are not acceptable substitutes.
 
-## 13. Cross-language requirements
+## 13. Message envelope
+
+The current version 1 envelope proposal is defined in [ADR-005](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) and summarized in [FORMAT.md](FORMAT.md). It uses explicit format, suite, key-mode, and KDF-profile identifiers; a fixed 19-byte header; a mode-dependent salt; a 12-byte nonce; and a length-prefixed AEAD output containing ciphertext followed by the 16-byte GCM tag. The AAD is the exact original byte sequence from the start of the envelope through the nonce. The canonical text transport is `cvx1:` followed by unpadded Base64url.
+
+This remains a draft proposal. Password-mode profile ID 0x01 is reserved until the exact Argon2id profile and browser/Python implementations are reviewed. Maximum message sizes and streaming remain unresolved.
+
+## 14. Cross-language requirements
 
 Python and JavaScript implementations must agree on:
 - Password-to-byte conversion.
@@ -163,7 +171,7 @@ Python and JavaScript implementations must agree on:
 
 The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification.
 
-## 14. Performance and resource limits
+## 15. Performance and resource limits
 
 The final specification must define safe bounds for:
 - Input message size.
@@ -175,7 +183,7 @@ The final specification must define safe bounds for:
 
 A parser must reject unsupported or excessive resource parameters before performing expensive operations.
 
-## 15. Open questions
+## 16. Open questions
 
 The following are intentionally unresolved:
 
@@ -186,16 +194,16 @@ The following are intentionally unresolved:
 5. What reviewed random-key export, backup, and transfer workflow should be provided?
 6. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
 7. What nonce requirements follow from the selected construction?
-8. What exact binary encoding and canonicalization rules are needed?
+8. What maximum message sizes and streaming approach are appropriate?
 9. What independent expertise is required before a release decision?
 
-## 16. Versioning
+## 17. Versioning
 
 Changes to the message format and changes to the cryptographic construction must be versioned separately or unambiguously linked. Implementations must reject unknown versions and algorithm identifiers rather than silently guessing.
 
 A stable version must not be declared until the design, format, test vectors, security analysis, and independent review are complete.
 
-## 17. References
+## 18. References
 
 The project should consult current primary specifications and expert guidance, including:
 - RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.
