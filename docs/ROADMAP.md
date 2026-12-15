@@ -51,6 +51,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Select and review exact supported Python dependency and runtime versions.
 - [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
 - [x] Publish ADR-013 defining the fixed Argon2id research profile and password input policy.
+- [x] Publish ADR-014 documenting the Python Argon2id adapter implementation and its remaining activation gates.
 - [ ] Select and review a browser Argon2id implementation for ADR-013; do not silently substitute PBKDF2.
 - [ ] Complete enhanced review of the Python cryptography package and all relevant transitive dependencies.
 - [ ] Review and approve any browser Argon2id/WASM dependency before adding it.
@@ -112,7 +113,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Keep experimental primitive research isolated from the practical encryption path.
 - [x] Implement the initial strict random-key structural parser and serializer with shared-fixture tests.
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
-- [x] Implement the Python Argon2id research adapter with strict input validation, capability checks, fixed parameters, and single-operation concurrency control.
+- [x] Implement the Python Argon2id research adapter with strict input validation, capability checks, fixed parameters, and single-operation concurrency control (ADR-014).
 - [ ] Verify the adapter against the pinned cryptography dependency in CI and complete dependency lock review.
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [x] Add initial Python test-vector tooling and automated primitive-vector checks.
