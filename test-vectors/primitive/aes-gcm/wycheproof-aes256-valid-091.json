@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "wycheproof.aes256gcm.valid.091",
+  "category": "primitive",
+  "algorithm": "AES-256-GCM",
+  "operation": "decrypt",
+  "description": "Project Wycheproof AES-GCM valid test case 91, using a 256-bit key, 96-bit IV, and 128-bit authentication tag.",
+  "provenance": {
+    "kind": "upstream",
+    "source_name": "C2SP Project Wycheproof",
+    "source_url": "https://github.com/C2SP/wycheproof/blob/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/aes_gcm_test.json",
+    "source_revision": "cb2308fa39a7451e03405ef4796d62dc9924d82d",
+    "source_vector_id": "AES-GCM testGroups[keySize=256,ivSize=96,tagSize=128].tests[tcId=91]",
+    "license_or_terms": "Apache-2.0; see C2SP/wycheproof LICENSE at the pinned source revision.",
+    "imported_on": "2026-12-15",
+    "notes": "Upstream cryptographic inputs and expected outputs preserved; normalized to the CVX individual-record schema."
+  },
+  "input": {
+    "key_hex": "92ace3e348cd821092cd921aa3546374299ab46209691bc28b8752d17f123c20",
+    "nonce_hex": "00112233445566778899aabb",
+    "aad_hex": "00000000ffffffff",
+    "ciphertext_hex": "e27abdd2d2a53d2f136b",
+    "tag_hex": "9a4a2579529301bcfb71c78d4060f52c"
+  },
+  "expected": {
+    "outcome": "success",
+    "plaintext_hex": "00010203040506070809"
+  }
+}
