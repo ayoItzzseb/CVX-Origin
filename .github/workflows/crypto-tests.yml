@@ -1,0 +1,41 @@
+name: CVX Cryptographic Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cvx-crypto-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-primitive-and-vector-tests:
+    name: Python vector validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@f1c4aa2288333150c2c10b29a2096777ced30699
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install pinned direct test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+
+      - name: Validate shared test-vector corpus
+        run: python scripts/validate_test_vectors.py
+
+      - name: Run AES-GCM primitive vectors
+        run: python -m unittest discover -s tests -v
