@@ -13,7 +13,7 @@ The CVX envelope defines a portable representation for one encrypted object. It 
 
 The envelope is a serialization format, not a cipher. The original-primitive research track is separate from the practical AEAD suite.
 
-The normative draft layout and rules are recorded in [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md). This document is a short companion overview.
+The normative draft layout and rules are recorded in [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md). File I/O, size limits, safe output publication, and future streaming requirements are recorded separately in [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md).
 
 ## 2. Binary layout
 
@@ -62,15 +62,16 @@ Base64url is transport encoding only. It is not encryption or authentication.
 
 - Exact Argon2id profile and browser dependency.
 - Maximum encoded and decoded message sizes.
-- Streaming and large-file support.
+- Streaming and large-file support, as described in ADR-006.
 - Key export, backup, and recovery workflow.
 - Independent format review and cross-language test vectors.
 
-Password-mode KDF profile ID 0x01 is reserved and must not be enabled until ADR-003's profile and both implementations are validated.
+Password-mode KDF profile ID 0x01 is reserved and must not be enabled until ADR-003's profile and both implementations are validated. Version 1 remains a single-object envelope; ADR-006 does not authorize custom chunking or a streaming extension to this format.
 
 ## 6. References
 
 - [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md)
+- [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md)
 - [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md)
 - [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md)
 - [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md)
