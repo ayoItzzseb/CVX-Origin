@@ -18,6 +18,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-003 recording the preferred password-KDF direction and random-key custody requirements.
 - [x] Publish ADR-004 recording the conservative nonce-generation and per-key usage direction.
 - [x] Publish ADR-005 recording the version 1 binary envelope and canonical text transport proposal.
+- [x] Publish ADR-006 recording bounded single-shot file handling and deferring custom chunking/streaming.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -40,7 +41,10 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
 - [x] Record CSPRNG-generated random-key requirements and user-managed custody as the initial direction.
 - [ ] Design and review random-key export, backup, and transfer workflows; recovery is not promised.
-- [ ] Decide whether large-file streaming is required and evaluate reviewed approaches.
+- [x] Evaluate file handling and record a bounded single-shot prototype direction in ADR-006.
+- [ ] Benchmark browser/Python memory and processing time, then select a conservative maximum file size.
+- [ ] Evaluate maintained Streaming AEAD implementations for both target environments if larger-file support is required.
+- [ ] Do not design a custom chunked AES-GCM construction.
 - [x] Record a draft canonical binary envelope and exact AAD byte range in ADR-005.
 - [ ] Independently review the envelope and validate it with cross-language test vectors.
 - [ ] Define maximum encoded and decoded sizes before implementation.
@@ -78,6 +82,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [ ] Add test-vector tooling.
 - [ ] Add malformed-input and resource-limit tests.
+- [ ] Implement bounded single-shot file I/O with raw-byte preservation and staged decryption output after limits are measured.
 
 **Exit criteria:** Reproducible, reviewable research harness. It is not a production cipher.
 
@@ -92,6 +97,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Add clear unsupported-version and malformed-input errors.
 - [ ] Verify Python/browser agreement using independent test vectors.
 - [ ] Confirm no plaintext or password is transmitted to a server.
+- [ ] Implement the same measured file-size limit and staged output behavior as the Python prototype.
 
 **Exit criteria:** Both implementations agree on all published test vectors and reject invalid cases consistently.
 
