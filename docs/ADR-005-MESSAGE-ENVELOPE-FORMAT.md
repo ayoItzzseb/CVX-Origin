@@ -193,6 +193,7 @@ Those topics require separate decisions and tests. Streaming encryption must use
 ## 10. Required validation before implementation freeze
 
 - [ ] Review the byte layout independently.
+- [ ] Follow ADR-007 to define machine-readable vectors, independently verify expected bytes, and run Python/browser cross-language tests.
 - [ ] Select and validate the Argon2id profile in ADR-003 before enabling password-mode profile ID 0x01.
 - [ ] Confirm browser and Python AES-GCM APIs produce the same ciphertext-plus-tag representation.
 - [ ] Verify exact AAD bytes with independent test vectors.
@@ -225,5 +226,8 @@ Those topics require separate decisions and tests. Streaming encryption must use
 
 7. **ADR-004: Nonce Lifecycle and Per-Key Usage.**  
    https://github.com/ayoItzzseb/CVX-Origin/blob/main/docs/ADR-004-NONCE-LIFECYCLE.md
+
+8. **ADR-007: Cross-Language Compatibility and Test Vector Strategy.**  
+   https://github.com/ayoItzzseb/CVX-Origin/blob/main/docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md
 
 These references support format design and API interoperability. They do not certify CVX or its future implementation.
