@@ -50,9 +50,11 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Cryptographic research foundation | Draft 0.1.0 |
 | Construction-family comparison | Draft 0.1.0 |
 | Standards vs custom cryptography evaluation | Draft 0.1.0 |
+| Cryptographic direction ADR-001 | Accepted as a research-direction recommendation |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
+| Practical AEAD algorithm and library | Not selected |
 | Python implementation | Not started |
 | Browser implementation | Not started |
 | Cross-language test vectors | Not started |
@@ -72,32 +74,32 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 
 ## Architecture under investigation
 
-The current proposal separates the system into independently testable components:
+The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track. This does not select a particular AEAD algorithm, library, KDF, streaming design, or message envelope.
+
+The proposed system separates independently testable components:
 
 - **Password handling:** define password encoding and input limits.
-- **Key derivation:** investigate a reviewed password-based KDF and parameter policy.
-- **Experimental core:** research an original construction. This component is not yet defined.
-- **Authentication:** require integrity protection and reject modified messages before releasing plaintext.
+- **Key derivation:** evaluate a reviewed password-based KDF and parameter policy.
+- **Practical encryption:** evaluate established AEAD implementations.
+- **Experimental core:** research an original construction separately; it is not approved for real-data protection.
 - **Serialization:** define a versioned, unambiguous message envelope.
 - **Implementations:** keep the Python and JavaScript implementations behaviorally consistent.
 
-The initial research notes discuss Argon2id for password-based key derivation and separate authentication keys. These are candidate integration choices, not a frozen CVX-1 requirement. The exact construction, nonce requirements, key schedule, parameter encoding, and security model remain open design questions.
+See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md) for the recorded rationale and unresolved decisions.
 
 ## Message format concept
 
 The project intends to support a recognizable text wrapper that can be copied between applications:
 
-```text
------BEGIN CIPHERVAULT CVX-----
+    -----BEGIN CIPHERVAULT CVX-----
 
-Version: 1
-Algorithm: CVX-1
-Encoding: Base64
+    Version: 1
+    Algorithm: CVX-1
+    Encoding: Base64
 
-<BASE64_PAYLOAD>
+    <BASE64_PAYLOAD>
 
------END CIPHERVAULT CVX-----
-```
+    -----END CIPHERVAULT CVX-----
 
 This is an illustrative envelope only. It is not yet a finalized interoperable format. See [the format proposal](docs/FORMAT.md) before implementing a parser.
 
@@ -142,26 +144,25 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
 
 ## Repository structure
 
-```text
-CVX-Origin/
-├── .github/
-│   └── ISSUE_TEMPLATE/
-│       ├── bug_report.md
-│       └── research_proposal.md
-├── docs/
-│   ├── CVX-1-SPEC.md
-│   ├── FORMAT.md
-│   ├── ROADMAP.md
-│   └── SECURITY.md
-├── python/                 # Planned reference implementation
-├── browser/                # Planned standalone browser tool
-├── test-vectors/           # Planned public test vectors
-├── CONTRIBUTING.md
-├── LICENSE
-├── CODE_OF_CONDUCT.md
-├── README.md
-└── .gitignore
-```
+    CVX-Origin/
+    ├── .github/
+    │   └── ISSUE_TEMPLATE/
+    │       ├── bug_report.md
+    │       └── research_proposal.md
+    ├── docs/
+    │   ├── ADR-001-CRYPTOGRAPHIC-DIRECTION.md
+    │   ├── CVX-1-SPEC.md
+    │   ├── FORMAT.md
+    │   ├── ROADMAP.md
+    │   └── SECURITY.md
+    ├── python/                 # Planned reference implementation
+    ├── browser/                # Planned standalone browser tool
+    ├── test-vectors/           # Planned public test vectors
+    ├── CONTRIBUTING.md
+    ├── LICENSE
+    ├── CODE_OF_CONDUCT.md
+    ├── README.md
+    └── .gitignore
 
 ## Getting involved
 
@@ -187,6 +188,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 
 ## Documentation
 
+- [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
 - [Message format proposal](docs/FORMAT.md)
 - [Development roadmap](docs/ROADMAP.md)
