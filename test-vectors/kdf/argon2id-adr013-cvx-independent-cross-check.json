@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "id": "argon2id-adr013-cvx-cross-check-001",
+  "category": "primitive",
+  "operation": "derive",
+  "algorithm": "Argon2id version 19",
+  "description": "CVX ADR-013 fixed-profile test vector cross-checked with Python cryptography and argon2-cffi implementations.",
+  "provenance": {
+    "kind": "cvx",
+    "source_name": "CVX independent implementation cross-check",
+    "source_url": "https://github.com/ayoItzzseb/CVX-Origin/blob/main/docs/ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md",
+    "source_revision": "ADR-013 profile: Argon2id v=19, m=65536 KiB, t=3, p=4",
+    "source_vector_id": "locally-generated-and-cross-checked",
+    "license_or_terms": "Original CVX test fixture; Argon2id algorithm parameters follow RFC 9106.",
+    "imported_on": "2026-12-15",
+    "notes": "Expected output was independently computed with cryptography Argon2id and argon2-cffi low_level.hash_secret_raw; both implementations returned the same 32-byte output. Test-only password and salt; never use as production credentials."
+  },
+  "input": {
+    "password_utf8_hex": "43565820726573656172636820766563746f7220cf80",
+    "salt_hex": "000102030405060708090a0b0c0d0e0f",
+    "parameters": {
+      "version": 19,
+      "memory_cost_kib": 65536,
+      "iterations": 3,
+      "lanes": 4,
+      "output_length": 32,
+      "associated_data": "",
+      "secret": ""
+    }
+  },
+  "expected": {
+    "outcome": "success",
+    "derived_key_hex": "f7f01d959d8143b74352a0a99f994e2de6c6e9c43f0fecc5ce2a84108e7d0085"
+  }
+}
