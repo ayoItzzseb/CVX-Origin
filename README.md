@@ -68,7 +68,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Original cipher construction | Not designed or selected |
 | Practical AEAD algorithm and library | AES-256-GCM provisionally selected; implementation review pending |
 | Python implementation | Partial format codec only; encryption application not started |
-| Browser implementation | Not started |
+| Browser implementation | Isolated Argon2id Worker prototype added; dependency admission and browser KAT remain blocked |
 | Shared test-vector schema | Added (Draft 2020-12) |
 | AES-GCM primitive fixtures | Initial valid and invalid AES-256-GCM cases added |
 | Python vector validation | Added; schema, provenance, hex, and unique-ID checks |
@@ -93,7 +93,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 
 The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track.
 
-ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 and ADR-013 define Argon2id as the password-KDF direction and fix the initial research profile; browser dependency admission, benchmarking, and cross-language validation are still required. PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. The fixed Argon2id research profile is defined in ADR-013 (64 MiB, 3 passes, 4 lanes, 16-byte salt, 32-byte output). Python adapter tests pass. ADR-015 selects hash-wasm for a controlled browser prototype only; dependency admission, browser implementation, cross-language tests, and benchmarking remain pending. Password mode is not enabled. Key backup/transfer workflow, large-file streaming, and envelope validation also remain open. ADR-004 records a conservative prototype direction: fresh 96-bit CSPRNG nonces and one encryption operation per generated key, with a fresh key for every encrypted object.
+ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 and ADR-013 define Argon2id as the password-KDF direction and fix the initial research profile; browser dependency admission, benchmarking, and cross-language validation are still required. PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. The fixed Argon2id research profile is defined in ADR-013 (64 MiB, 3 passes, 4 lanes, 16-byte salt, 32-byte output). Python adapter tests pass. ADR-015 selects hash-wasm for a controlled browser prototype only. ADR-016 adds isolated Worker and input-validation prototype source; dependency admission, browser KAT, cross-language tests, and benchmarking remain pending. Password mode is not enabled. Key backup/transfer workflow, large-file streaming, and envelope validation also remain open. ADR-004 records a conservative prototype direction: fresh 96-bit CSPRNG nonces and one encryption operation per generated key, with a fresh key for every encrypted object.
 
 ADR-006 records the initial file-handling direction: bounded single-shot AES-256-GCM file operations only, with the maximum size set after browser/Python memory testing. CVX will not invent its own chunked AES-GCM format. A future streaming mode requires a separately reviewed Streaming AEAD construction and compatible, maintained implementations. Decryption output must be staged and published only after the complete operation succeeds. These are research decisions, not production security approval.
 
@@ -271,3 +271,6 @@ The fixed-profile Argon2id vector and Python adapter tests pass in [GitHub Actio
 
 
 ADR-015 records hash-wasm as the preferred candidate for a controlled browser Argon2id prototype only. It is not yet an approved runtime dependency; package provenance, embedded-source licensing, browser Worker behavior, memory handling, shared vectors, and performance tests remain required.
+
+
+The isolated browser KDF prototype is in [browser-research](browser-research/README.md), documented by [ADR-016](docs/ADR-016-BROWSER-ARGON2ID-WORKER-PROTOTYPE.md). Its input-validation tests run in CI. The hash-wasm dependency is not installed or approved, and the Worker has not yet been executed against the shared Argon2id vector.
