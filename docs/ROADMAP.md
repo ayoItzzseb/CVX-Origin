@@ -14,6 +14,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Draft the initial threat model.
 - [x] Select Apache License 2.0.
 - [x] Publish ADR-001 recording the recommended cryptographic direction.
+- [x] Publish ADR-002 recording the provisional AEAD/API prototype baseline.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -26,8 +27,14 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Review established cryptographic design principles in depth.
 - [x] Publish the standards-based authenticated-encryption vs custom-primitive evaluation.
 - [x] Record established AEAD as the recommended practical direction; keep custom primitive research separate.
-- [ ] Select candidate AEAD algorithms and maintained libraries for browser and Python.
+- [x] Compare AES-GCM and ChaCha20-Poly1305 for the browser/Python target.
+- [x] Record AES-256-GCM as the provisional first-prototype baseline.
+- [ ] Select and review exact supported Python dependency and runtime versions.
 - [ ] Evaluate password KDF options, browser support, dependency provenance, and resource bounds.
+- [ ] Define nonce generation, per-key usage limits, and key lifecycle.
+- [ ] Define random-key storage, backup, transfer, and recovery.
+- [ ] Decide whether large-file streaming is required and evaluate reviewed approaches.
+- [ ] Specify canonical envelope serialization and authenticated metadata.
 - [ ] Define random-key lifecycle requirements.
 - [ ] Refine the intended security model against the threat model.
 - [ ] Study relevant known attacks and failure modes.
@@ -56,7 +63,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 - [ ] Create package structure and development tooling.
 - [ ] Implement strict parsing and serialization tests.
-- [ ] Integrate a selected AEAD only after its algorithm profile and library are reviewed.
+- [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
 - [ ] Implement KDF adapter only after its profile is specified.
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [ ] Add test-vector tooling.
@@ -70,7 +77,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 - [ ] Build a standalone local-first browser interface.
 - [ ] Implement strict format parsing.
-- [ ] Integrate the selected AEAD using supported, maintained browser-compatible cryptography.
+- [ ] Integrate AES-256-GCM through the Web Crypto API.
 - [ ] Implement compatible byte handling and KDF profile.
 - [ ] Add clear unsupported-version and malformed-input errors.
 - [ ] Verify Python/browser agreement using independent test vectors.
