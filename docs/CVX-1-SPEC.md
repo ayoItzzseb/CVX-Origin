@@ -45,17 +45,25 @@ The proposed system has the following logical boundaries:
 | Password input | Define password bytes and limits | Unresolved |
 | Password KDF | Derive cryptographic key material | Candidate: Argon2id |
 | Key separation | Derive independent subkeys where required | Candidate: HKDF-SHA-256 |
-| Experimental core | Original encryption construction | Not designed |
-| Authentication | Detect unauthorized modification | Candidate: reviewed MAC or AEAD design |
+| Practical encryption | Established AEAD integration | Recommended direction; algorithm/library not selected |
+| Experimental core | Original encryption construction | Research-only; not designed |
 | Serialization | Canonical message encoding | Draft in FORMAT.md |
 | Python implementation | Reference implementation | Not started |
 | Browser implementation | Interoperable local implementation | Not started |
 
-## 5. Research foundation
+## 5. Architecture decision
+
+See [ADR-001: Cryptographic Direction](ADR-001-CRYPTOGRAPHIC-DIRECTION.md).
+
+The project's recommended practical direction is to use an established authenticated-encryption construction through maintained cryptographic libraries. Custom-primitive work remains a separate educational research track and is not approved for protecting real data.
+
+This is a direction recommendation only. It does not select AES-GCM, ChaCha20-Poly1305, a specific library, a password KDF, parameters, a streaming design, or a final message format. Those decisions require separate evaluation.
+
+## 6. Research foundation
 
 See [RESEARCH-FOUNDATION.md](RESEARCH-FOUNDATION.md) for the project's educational review of construction families, mathematical vocabulary, analysis concepts, and candidate-selection criteria. See [CONSTRUCTION-COMPARISON.md](CONSTRUCTION-COMPARISON.md) for a qualitative comparison of SPN, Feistel, and permutation/sponge families. See [STANDARDS-VS-CUSTOM.md](STANDARDS-VS-CUSTOM.md) for the comparison of established AEAD integration with a custom-primitive research path. These documents do not approve a cipher architecture or algorithm.
 
-## 6. Security model to develop
+## 7. Security model to develop
 
 See [THREAT-MODEL.md](THREAT-MODEL.md) for the initial project threat model. It is a research draft, not evidence that any candidate meets its objectives.
 
@@ -70,7 +78,7 @@ Before a candidate construction is selected, the project must define:
 
 A candidate must be evaluated against a clearly stated security goal. Terms such as IND-CPA, IND-CCA, and authenticated encryption should be used precisely and only where the relevant model and argument apply.
 
-## 7. Password-based key derivation
+## 8. Password-based key derivation
 
 Argon2id is a candidate password-based key derivation function because it is designed to make large-scale password guessing more costly.
 
@@ -85,13 +93,13 @@ These are provisional research values, not a universal recommendation. They requ
 
 The specification must define password text encoding, normalization policy, maximum input length, KDF version, parameter serialization, and handling of unsupported parameters.
 
-## 8. Key separation
+## 9. Key separation
 
 HKDF-SHA-256 is a candidate for deriving domain-separated subkeys from suitable key material. The final specification must define the exact input key material, salt and context/info strings, output lengths, and key lifecycle.
 
 Encryption and authentication must never accidentally reuse the same key. The final design must also explain whether a separate MAC is necessary or whether an established authenticated-encryption construction is more appropriate.
 
-## 9. Experimental encryption core
+## 10. Experimental encryption core
 
 The central research objective is an original construction. No specific mathematical design is approved in version 0.1.0.
 
@@ -110,13 +118,13 @@ A future candidate specification must define, without ambiguity:
 
 A candidate must not be described as secure merely because its operations appear complex or because a prototype can reverse its own output.
 
-## 10. Authentication and failure behavior
+## 11. Authentication and failure behavior
 
-Message integrity is a required design goal. The project will evaluate established authenticated-encryption and authentication constructions rather than assume that a custom encryption core provides integrity.
+Message integrity is a required design goal. The practical path will evaluate established authenticated-encryption constructions rather than assume that a custom encryption core provides integrity.
 
 The final design must specify:
 - Exactly which bytes are authenticated.
-- Tag length and comparison behavior.
+- Tag length and comparison behavior as defined by the selected construction.
 - How malformed headers are rejected.
 - How authentication failures are handled.
 - That plaintext is not released before successful authentication.
@@ -124,13 +132,13 @@ The final design must specify:
 
 The project must avoid error behavior that leaks secret-dependent information.
 
-## 11. Nonce and randomness requirements
+## 12. Nonce and randomness requirements
 
-Nonce requirements depend on the final construction and cannot be fixed before that construction exists. The final specification must define nonce size, generation, uniqueness requirements, collision analysis, and failure behavior.
+Nonce requirements depend on the selected AEAD construction and cannot be fixed before that construction exists. The final specification must define nonce size, generation, uniqueness requirements, collision analysis, and failure behavior.
 
 Random values must come from a cryptographically secure random-number generator provided by the platform. General-purpose pseudo-random functions are not acceptable substitutes.
 
-## 12. Cross-language requirements
+## 13. Cross-language requirements
 
 Python and JavaScript implementations must agree on:
 - Password-to-byte conversion.
@@ -143,7 +151,7 @@ Python and JavaScript implementations must agree on:
 
 The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification.
 
-## 13. Performance and resource limits
+## 14. Performance and resource limits
 
 The final specification must define safe bounds for:
 - Input message size.
@@ -155,25 +163,25 @@ The final specification must define safe bounds for:
 
 A parser must reject unsupported or excessive resource parameters before performing expensive operations.
 
-## 14. Open questions
+## 15. Open questions
 
 The following are intentionally unresolved:
 
 1. What security model and threat model should CVX target?
-2. What candidate construction, if any, has a defensible security rationale?
-3. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
-4. Which established authentication or AEAD component should be used during research?
+2. Which established AEAD algorithm and maintained libraries best fit the supported browser and Python environments?
+3. Which password KDF and parameter profile can be implemented safely and consistently?
+4. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
 5. What nonce requirements follow from the selected construction?
 6. What exact binary encoding and canonicalization rules are needed?
 7. What independent expertise is required before a release decision?
 
-## 15. Versioning
+## 16. Versioning
 
 Changes to the message format and changes to the cryptographic construction must be versioned separately or unambiguously linked. Implementations must reject unknown versions and algorithm identifiers rather than silently guessing.
 
 A stable version must not be declared until the design, format, test vectors, security analysis, and independent review are complete.
 
-## 16. References
+## 17. References
 
 The project should consult current primary specifications and expert guidance, including:
 - RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.
