@@ -153,6 +153,7 @@ CVX-Origin/
 ├── browser/                # Planned standalone browser tool
 ├── test-vectors/           # Planned public test vectors
 ├── CONTRIBUTING.md
+├── LICENSE
 ├── CODE_OF_CONDUCT.md
 ├── README.md
 └── .gitignore
@@ -191,7 +192,9 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 
 ## License
 
-A repository license has not yet been selected. Until one is added, do not assume that the contents are available for unrestricted reuse, redistribution, or modification. A license decision should be made before accepting external code contributions.
+CVX: Origin is released under the **Apache License 2.0**. You may use, modify, and distribute the project in accordance with its terms. The license includes an express patent license from contributors, subject to its conditions.
+
+See the [LICENSE](LICENSE) file for the complete license text.
 
 ---
 
