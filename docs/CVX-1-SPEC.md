@@ -70,7 +70,7 @@ Before a candidate construction is selected, the project must define:
 
 A candidate must be evaluated against a clearly stated security goal. Terms such as IND-CPA, IND-CCA, and authenticated encryption should be used precisely and only where the relevant model and argument apply.
 
-## 6. Password-based key derivation
+## 7. Password-based key derivation
 
 Argon2id is a candidate password-based key derivation function because it is designed to make large-scale password guessing more costly.
 
@@ -85,13 +85,13 @@ These are provisional research values, not a universal recommendation. They requ
 
 The specification must define password text encoding, normalization policy, maximum input length, KDF version, parameter serialization, and handling of unsupported parameters.
 
-## 7. Key separation
+## 8. Key separation
 
 HKDF-SHA-256 is a candidate for deriving domain-separated subkeys from suitable key material. The final specification must define the exact input key material, salt and context/info strings, output lengths, and key lifecycle.
 
 Encryption and authentication must never accidentally reuse the same key. The final design must also explain whether a separate MAC is necessary or whether an established authenticated-encryption construction is more appropriate.
 
-## 8. Experimental encryption core
+## 9. Experimental encryption core
 
 The central research objective is an original construction. No specific mathematical design is approved in version 0.1.0.
 
@@ -110,7 +110,7 @@ A future candidate specification must define, without ambiguity:
 
 A candidate must not be described as secure merely because its operations appear complex or because a prototype can reverse its own output.
 
-## 9. Authentication and failure behavior
+## 10. Authentication and failure behavior
 
 Message integrity is a required design goal. The project will evaluate established authenticated-encryption and authentication constructions rather than assume that a custom encryption core provides integrity.
 
@@ -124,13 +124,13 @@ The final design must specify:
 
 The project must avoid error behavior that leaks secret-dependent information.
 
-## 10. Nonce and randomness requirements
+## 11. Nonce and randomness requirements
 
 Nonce requirements depend on the final construction and cannot be fixed before that construction exists. The final specification must define nonce size, generation, uniqueness requirements, collision analysis, and failure behavior.
 
 Random values must come from a cryptographically secure random-number generator provided by the platform. General-purpose pseudo-random functions are not acceptable substitutes.
 
-## 11. Cross-language requirements
+## 12. Cross-language requirements
 
 Python and JavaScript implementations must agree on:
 - Password-to-byte conversion.
@@ -143,7 +143,7 @@ Python and JavaScript implementations must agree on:
 
 The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification.
 
-## 12. Performance and resource limits
+## 13. Performance and resource limits
 
 The final specification must define safe bounds for:
 - Input message size.
@@ -155,7 +155,7 @@ The final specification must define safe bounds for:
 
 A parser must reject unsupported or excessive resource parameters before performing expensive operations.
 
-## 13. Open questions
+## 14. Open questions
 
 The following are intentionally unresolved:
 
@@ -167,13 +167,13 @@ The following are intentionally unresolved:
 6. What exact binary encoding and canonicalization rules are needed?
 7. What independent expertise is required before a release decision?
 
-## 14. Versioning
+## 15. Versioning
 
 Changes to the message format and changes to the cryptographic construction must be versioned separately or unambiguously linked. Implementations must reject unknown versions and algorithm identifiers rather than silently guessing.
 
 A stable version must not be declared until the design, format, test vectors, security analysis, and independent review are complete.
 
-## 15. References
+## 16. References
 
 The project should consult current primary specifications and expert guidance, including:
 - RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.
