@@ -30,6 +30,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Add Python tests for valid and invalid AES-256-GCM fixtures.
 - [x] Add GitHub Actions CI with read-only permissions and full-SHA action pins.
 - [x] Run the initial CI workflow successfully: dependency installation, vector validation, and AES-GCM primitive tests.
+- [x] Publish ADR-012 and implement the initial Python random-key envelope parser, serializer, and canonical transport codec.
+- [x] Add project-authored valid/negative envelope and transport fixtures and Python tests.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -102,13 +104,15 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Create the target browser application structure and development tooling.
 - [ ] Define shared module boundaries for validation, envelope codec, key management, AEAD adapters, file handling, and error handling.
 - [ ] Keep experimental primitive research isolated from the practical encryption path.
-- [ ] Implement strict parsing and serialization tests.
+- [x] Implement the initial strict random-key structural parser and serializer with shared-fixture tests.
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
 - [ ] Implement KDF adapter only after its profile is specified.
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [x] Add initial Python test-vector tooling and automated primitive-vector checks.
-- [ ] Add malformed-input and resource-limit tests.
-- [ ] Add the Python envelope test suites defined by ADR-007.
+- [x] Add initial malformed-header, length, identifier, canonical-transport, and caller-supplied size-limit tests.
+- [ ] Expand malformed-input/property-based fuzzing and measured application resource-limit coverage.
+- [x] Add the initial Python envelope parser, serializer, and transport test suite.
+- [ ] Add AEAD-integrated envelope tests after the practical encryption service is implemented.
 - [ ] Implement bounded single-shot file I/O with raw-byte preservation and staged decryption output after limits are measured.
 
 **Exit criteria:** Reproducible, reviewable research harness. It is not a production cipher.
