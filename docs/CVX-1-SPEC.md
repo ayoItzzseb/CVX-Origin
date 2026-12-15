@@ -58,7 +58,7 @@ See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENT
 
 See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the preferred Argon2id direction, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
 
-See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking.
+See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking. See [ADR-007: Cross-Language Compatibility and Test Vector Strategy](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for layered testing, deterministic vectors, and interoperability requirements.
 
 These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, file-size limits, streaming design, or production security status.
 
@@ -168,7 +168,7 @@ Python and JavaScript implementations must agree on:
 - Encryption and decryption results.
 - Authentication and error behavior.
 
-The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification.
+The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification. ADR-007 separates primitive known-answer tests, envelope/serialization tests, cross-language tests, and application behavior tests. Fixed keys and nonces may appear in deterministic test fixtures only; they must never be reused as production defaults. Password-mode vectors must wait until an exact KDF profile is approved. Test success demonstrates conformance only to the tested cases, not cryptographic security.
 
 ## 15. Performance, file handling, and resource limits
 
@@ -209,7 +209,11 @@ Changes to the message format and changes to the cryptographic construction must
 
 A stable version must not be declared until the design, format, test vectors, security analysis, and independent review are complete.
 
-## 18. References
+## 18. Compatibility and test vectors
+
+The compatibility test strategy is defined in [ADR-007](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md). Python and browser implementations must independently run the published primitive and envelope vectors. Both must produce byte-identical results for deterministic inputs, decrypt the other implementation's outputs, and reject the same malformed inputs. External NIST and Wycheproof vectors test primitive/API behavior; they do not validate the CVX envelope. Password-mode vectors remain blocked until ADR-003 is finalized. No vector or successful test suite is a security proof.
+
+## 19. References
 
 The project should consult current primary specifications and expert guidance, including:
 - RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.
