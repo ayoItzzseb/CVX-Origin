@@ -112,7 +112,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Keep experimental primitive research isolated from the practical encryption path.
 - [x] Implement the initial strict random-key structural parser and serializer with shared-fixture tests.
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
-- [ ] Implement the Python KDF adapter for the fixed ADR-013 profile after dependency and backend review.
+- [x] Implement the Python Argon2id research adapter with strict input validation, capability checks, fixed parameters, and single-operation concurrency control.
+- [ ] Verify the adapter against the pinned cryptography dependency in CI and complete dependency lock review.
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [x] Add initial Python test-vector tooling and automated primitive-vector checks.
 - [x] Add initial malformed-header, length, identifier, canonical-transport, and caller-supplied size-limit tests.
