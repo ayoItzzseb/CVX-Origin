@@ -2,7 +2,7 @@
 
 **Project:** CVX: Origin  
 **Decision:** ADR-014  
-**Status:** Accepted implementation milestone; password-mode activation remains blocked  
+**Status:** Accepted implementation milestone; Python CI passed; password-mode activation remains blocked  
 **Version:** 1.0  
 **Date:** 2026-12-15
 
@@ -89,7 +89,7 @@ The 64 MiB profile can be costly on constrained devices. Benchmarking, concurren
 - [x] Add backend capability and fail-closed behavior.
 - [x] Refuse overlapping in-process derivations.
 - [x] Add a two-implementation cross-checked fixed-profile test vector.
-- [ ] Verify on the pinned repository dependency in GitHub Actions.
+- [x] Verify on the pinned repository dependency in GitHub Actions (run #83 passed).
 - [ ] Complete transitive dependency lock and supply-chain review.
 - [ ] Benchmark latency, peak memory, and failure behavior on supported Python targets.
 - [ ] Select and review a browser implementation or leave browser password mode unavailable.
