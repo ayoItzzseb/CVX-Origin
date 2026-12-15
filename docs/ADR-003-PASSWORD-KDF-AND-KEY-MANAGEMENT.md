@@ -32,7 +32,7 @@ CVX records the following direction:
 - **Random-key mode:** generate a 32-byte key using the platform CSPRNG. The user is responsible for preserving and securely transferring it until a reviewed key-management workflow is designed.
 - **No recovery promise:** a lost password or random key cannot be recovered by CVX. The application must not imply otherwise.
 
-This is a direction, not a frozen profile. The exact Argon2id parameters and password input policy are now selected in [ADR-013](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md). The browser dependency and implementation activation remain blocked pending review.
+The fixed research profile and password input policy are defined in [ADR-013](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md). The profile is not enabled: browser dependency admission, Python/backend verification, cross-language vectors, benchmarking, and independent review remain outstanding.
 
 ## 3. Password KDF evaluation
 
@@ -67,13 +67,13 @@ CVX must never attempt Argon2id and silently fall back to PBKDF2 when the browse
 ADR-013 defines the fixed profile: Argon2id version 19, 65,536 KiB memory, 3 passes, 4 lanes, 16-byte salt, and 32-byte output. The earlier 1-lane combination is superseded and must not be used. The profile is defined for research but is not enabled until both implementations, dependencies, vectors, and resource behavior pass review.
 
 Before enabling the selected profile, the project must:
-1. Compare current authoritative guidance, including RFC 9106.
+1. Recheck current authoritative guidance and document any relevant updates.
 2. Benchmark realistic supported browser and Python devices.
-3. Set a minimum security profile and an explicit compatibility policy.
-4. Define maximum accepted memory, passes, lanes, and password byte length.
-5. Reject unknown profiles and out-of-range values before expensive KDF work.
-6. Test memory pressure, cancellation, and repeated decrypt attempts.
-7. Confirm that both implementations derive identical output for shared vectors.
+3. Define a supported-device and compatibility policy based on measured results.
+4. Enforce the fixed profile and 1,024-byte password limit before KDF work.
+5. Reject unknown profiles and invalid mode combinations before expensive KDF work.
+6. Test memory pressure, concurrency, cancellation, and repeated decrypt attempts.
+7. Confirm that both implementations derive identical output against independently verified vectors.
 
 KDF parameters are untrusted input when read from a ciphertext envelope. Parsing and strict bounds must happen before KDF execution. The resulting key must then authenticate the envelope metadata and ciphertext before any plaintext is released.
 
@@ -89,7 +89,7 @@ For interoperable password mode:
 - Enforce a documented maximum UTF-8 byte length before invoking the KDF.
 - Never log, persist, or include the password in diagnostics, telemetry, crash reports, or error messages.
 
-The exact maximum byte length and user-facing guidance remain implementation decisions that must be recorded before the format is frozen. Passwords are not made strong merely by applying a KDF; weak or reused passwords remain vulnerable to offline guessing.
+ADR-013 fixes the maximum at 1,024 UTF-8 bytes and defines strict Unicode handling. User-facing guidance and implementation tests remain required before the format is frozen. Passwords are not made strong merely by applying a KDF; weak or reused passwords remain vulnerable to offline guessing.
 
 ## 5. Salt and envelope requirements
 
@@ -138,13 +138,13 @@ Key rotation, revocation, multi-recipient encryption, password changes, and reco
 - Browser Argon2id requires an additional dependency and a substantial review.
 - A single interoperable password profile may be delayed until browser and Python implementations are validated.
 - Users of random-key mode must preserve their own keys until a separately reviewed management workflow exists.
-- Exact KDF parameters and input limits remain unresolved.
+- The fixed research parameters and input limit are defined, but their performance and suitability on supported devices remain unverified.
 
 ## 9. Required work before implementation
 
 - [ ] Select and audit a browser Argon2id implementation or document why the project cannot support it. See ADR-013.
 - [ ] Pin supported Python and cryptography dependency versions.
-- [ ] Benchmark the selected Argon2id profile on supported target devices.
+- [ ] Benchmark the selected Argon2id profile on supported target devices and record latency, peak memory, and concurrency behavior.
 - [x] Define maximum password byte length and exact Unicode handling policy in ADR-013.
 - [ ] Add exact Unicode handling tests.
 - [x] Define fixed KDF profile ID 0x01 and parameters in ADR-013.
