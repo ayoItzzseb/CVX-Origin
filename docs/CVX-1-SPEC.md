@@ -53,7 +53,7 @@ The proposed system has the following logical boundaries:
 
 ## 5. Research foundation
 
-See [RESEARCH-FOUNDATION.md](RESEARCH-FOUNDATION.md) for the project's educational review of construction families, mathematical vocabulary, analysis concepts, and candidate-selection criteria. It does not select or approve a cipher architecture.
+See [RESEARCH-FOUNDATION.md](RESEARCH-FOUNDATION.md) for the project's educational review of construction families, mathematical vocabulary, analysis concepts, and candidate-selection criteria. See [CONSTRUCTION-COMPARISON.md](CONSTRUCTION-COMPARISON.md) for a qualitative comparison of SPN, Feistel, and permutation/sponge families. See [STANDARDS-VS-CUSTOM.md](STANDARDS-VS-CUSTOM.md) for the comparison of established AEAD integration with a custom-primitive research path. These documents do not approve a cipher architecture or algorithm.
 
 ## 6. Security model to develop
 
