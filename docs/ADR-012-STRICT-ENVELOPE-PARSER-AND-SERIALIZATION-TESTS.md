@@ -1,6 +1,6 @@
 # ADR-012: Strict Envelope Parser and Serialization Test Suite
 
-**Status:** Accepted initial random-key version 1 structural profile; password mode and compatibility freeze remain blocked  
+**Status:** Accepted initial random-key version 1 structural profile; Python CI passed; password mode and compatibility freeze remain blocked  
 **Version:** 1.0  
 **Date:** 2026-12-15
 
@@ -59,6 +59,8 @@ The shared corpus gains:
 - A serializer known-answer fixture with exact nonce, AEAD output, and expected envelope bytes.
 
 The Python suite consumes these language-neutral fixtures. The browser suite remains pending until a browser codec exists. CVX envelope fixtures are project-authored test expectations, not independent evidence that the draft format is secure or interoperable.
+
+The initial GitHub Actions run for this suite passed (run #48): schema/corpus validation and the combined Python primitive, envelope, serializer, and transport test command all completed successfully. See [run #48](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49473901756). The passing run confirms only the included test cases; independent review and browser parity remain open.
 
 ## Consequences
 
