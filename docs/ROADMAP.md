@@ -22,6 +22,9 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-007 recording layered cross-language testing and test-vector strategy.
 - [x] Publish ADR-008 recording dependency admission, integrity, vulnerability response, and build provenance policy.
 - [x] Publish ADR-009 recording the Python/browser implementation architecture and target repository layout.
+- [x] Publish ADR-010 defining the shared test-vector schema, provenance requirements, and validation strategy.
+- [x] Create the shared test-vector directory structure and JSON Schema Draft 2020-12 record schema.
+- [x] Import one valid and one invalid AES-256-GCM primitive fixture from an immutable Project Wycheproof revision.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -53,9 +56,12 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Do not design a custom chunked AES-GCM construction.
 - [x] Record a draft canonical binary envelope and exact AAD byte range in ADR-005.
 - [x] Record the cross-language compatibility and test-vector strategy in ADR-007.
-- [ ] Define and publish a JSON schema for CVX test vectors.
-- [ ] Integrate applicable NIST GCM and Project Wycheproof vectors with provenance tracking.
-- [ ] Create independently verified AES-GCM and CVX envelope known-answer vectors.
+- [x] Define and publish a JSON schema for CVX test vectors.
+- [x] Integrate an initial valid and invalid AES-256-GCM Wycheproof subset with immutable provenance.
+- [ ] Evaluate and import applicable NIST CAVP GCM vectors with provenance tracking.
+- [ ] Expand upstream AES-GCM coverage and independently verify imported primitive vectors.
+- [ ] Create independently verified CVX envelope known-answer and parser-negative vectors.
+- [ ] Implement Python/browser test-vector schema and corpus validation runners.
 - [ ] Implement Python/browser cross-decryption, parser-negative, and canonical Base64url tests.
 - [ ] Independently review the envelope and validate it with cross-language test vectors.
 - [ ] Define maximum encoded and decoded sizes before implementation.
