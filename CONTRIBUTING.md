@@ -49,4 +49,4 @@ Do not submit real secrets, credentials, personal information, or sensitive data
 
 ## License
 
-A project license has not yet been selected. Until a license is added, contributors should not assume that their contributions can be redistributed under a particular license. The project maintainer should select and publish a license before accepting external code contributions.
+This project is distributed under the Apache License 2.0. By intentionally submitting a contribution for inclusion, you agree that it is submitted under the terms of that license, unless you clearly state otherwise or a separate written agreement applies. Please do not submit material you do not have the right to contribute.
