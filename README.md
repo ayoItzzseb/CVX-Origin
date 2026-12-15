@@ -265,4 +265,4 @@ See the [LICENSE](LICENSE) file for the complete license text.
 
 ### Argon2id research adapter
 
-The Python-only fixed-profile Argon2id adapter is available for testing under `python/src/cvx_origin/kdf.py`. It follows ADR-013's fixed parameters, validates password UTF-8 input and salt length, checks backend capability, and refuses concurrent derivations in-process. Password-mode envelope parsing and application support remain disabled pending browser parity, dependency review, benchmarking, and independent validation. See [ADR-013](docs/ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md).
+The Python-only fixed-profile Argon2id adapter is available for testing under `python/src/cvx_origin/kdf.py`. It follows ADR-013's fixed parameters, validates password UTF-8 input and salt length, checks backend capability, and refuses concurrent derivations in-process. Password-mode envelope parsing and application support remain disabled pending browser parity, dependency review, benchmarking, and independent validation. See [ADR-013](docs/ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md) and [ADR-014](docs/ADR-014-PYTHON-ARGON2ID-ADAPTER.md).
