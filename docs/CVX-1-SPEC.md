@@ -53,6 +53,8 @@ The proposed system has the following logical boundaries:
 
 ## 5. Security model to develop
 
+See [THREAT-MODEL.md](THREAT-MODEL.md) for the initial project threat model. It is a research draft, not evidence that any candidate meets its objectives.
+
 Before a candidate construction is selected, the project must define:
 - The assets and messages being protected.
 - The capabilities of an attacker.
