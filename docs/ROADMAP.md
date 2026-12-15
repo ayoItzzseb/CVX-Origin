@@ -53,15 +53,18 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-013 defining the fixed Argon2id research profile and password input policy.
 - [x] Publish ADR-014 documenting the Python Argon2id adapter implementation and its remaining activation gates.
 - [x] Publish ADR-015 evaluating browser Argon2id candidates and selecting hash-wasm for a controlled prototype only.
-- [x] Publish ADR-016 and add an isolated browser Argon2id Worker prototype with validation-only tests.
+- [x] Publish ADR-016 and add an isolated browser Argon2id Worker prototype.
+- [x] Publish ADR-017 with an exact hash-wasm 4.13.0 development-only pin, integrity-bearing lockfile, and JavaScript shared-vector test.
 - [x] Evaluate browser Argon2id candidates and select hash-wasm for a controlled prototype only (ADR-015).
-- [ ] Complete dependency admission and provenance review before adding the browser package.
+- [x] Add hash-wasm 4.13.0 to the isolated research harness with an integrity-bearing lockfile (not an application runtime dependency).
+- [ ] Complete direct tarball digest recomputation and full embedded-source license/provenance review before any application dependency admission.
 - [ ] Complete enhanced review of the Python cryptography package and all relevant transitive dependencies.
 - [ ] Review and approve hash-wasm and its embedded source/license/provenance before adding it.
 - [ ] Benchmark the fixed ADR-013 profile on supported browsers and Python runtimes.
 - [ ] Implement and independently test Python/browser Argon2id adapters before enabling password mode; browser adapter source exists as an isolated, unexecuted prototype.
 - [x] Add an isolated dedicated browser Worker adapter prototype and validation-only tests (ADR-016).
-- [ ] Execute the Worker against the shared KDF vector after dependency admission.
+- [x] Execute the shared KDF vector using hash-wasm in the isolated JavaScript test harness.
+- [ ] Execute the actual browser Worker against the shared KDF vector after bundling/serving is established.
 - [ ] Test Worker cancellation, concurrency, and memory behavior in supported browsers.
 - [x] Define the fixed research KDF parameters and password input limit in ADR-013.
 - [ ] Benchmark the fixed profile and confirm its suitability on supported devices; revise only through a new ADR if evidence requires it.
