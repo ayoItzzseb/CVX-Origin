@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security policy
+    url: https://github.com/ayoItzzseb/CVX-Origin/blob/main/docs/SECURITY.md
+    about: Read the security status and private vulnerability reporting guidance before sharing sensitive details.
+  - name: Contribution guidelines
+    url: https://github.com/ayoItzzseb/CVX-Origin/blob/main/CONTRIBUTING.md
+    about: Read how to propose research and documentation changes.
