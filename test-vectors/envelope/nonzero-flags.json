@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "id": "cvx.envelope.reject.nonzero-flags",
+  "category": "negative",
+  "algorithm": "CVX-v1-envelope-structural-codec",
+  "operation": "parse",
+  "description": "Parser must reject nonzero-flags before any cryptographic processing.",
+  "provenance": {
+    "kind": "cvx",
+    "source_name": "CVX-Origin ADR-005 draft fixtures",
+    "source_url": "https://github.com/ayoItzzseb/CVX-Origin/blob/9727c4210d61d5efd6199b7fa247eaf2b5254a27/docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md",
+    "source_revision": "9727c4210d61d5efd6199b7fa247eaf2b5254a27",
+    "source_vector_id": "cvx.envelope.reject.nonzero-flags",
+    "license_or_terms": "Apache-2.0; project-authored test fixture.",
+    "imported_on": "2026-12-15",
+    "notes": "Project-authored structural test expectation; not an independent security vector."
+  },
+  "input": {
+    "raw_input_hex": "435658000101020001000c0000000000000010000102030405060708090a0ba0a1a2a3a4a5a6a7a8a9aaabacadaeaf"
+  },
+  "expected": {
+    "outcome": "reject",
+    "failure_stage": "header_parse"
+  }
+}
