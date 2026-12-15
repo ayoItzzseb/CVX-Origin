@@ -51,13 +51,13 @@ The proposed system has the following logical boundaries:
 | Python implementation | Reference implementation | Not started |
 | Browser implementation | Interoperable local implementation | Not started |
 
-## 5. Architecture decision
+## 5. Architecture decisions
 
-See [ADR-001: Cryptographic Direction](ADR-001-CRYPTOGRAPHIC-DIRECTION.md).
+See [ADR-001: Cryptographic Direction](ADR-001-CRYPTOGRAPHIC-DIRECTION.md) for the project's practical-vs-custom research direction.
 
-The project's recommended practical direction is to use an established authenticated-encryption construction through maintained cryptographic libraries. Custom-primitive work remains a separate educational research track and is not approved for protecting real data.
+See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md) for the provisional AES-256-GCM prototype profile and browser/Python API pairing.
 
-This is a direction recommendation only. It does not select AES-GCM, ChaCha20-Poly1305, a specific library, a password KDF, parameters, a streaming design, or a final message format. Those decisions require separate evaluation.
+These decisions do not freeze the final message format, KDF, nonce lifecycle, streaming design, or production security status.
 
 ## 6. Research foundation
 
