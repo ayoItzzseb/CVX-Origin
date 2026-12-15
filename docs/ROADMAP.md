@@ -50,9 +50,12 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Record dependency admission and supply-chain requirements in ADR-008.
 - [ ] Select and review exact supported Python dependency and runtime versions.
 - [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
-- [ ] Select and review a browser Argon2id implementation; do not silently substitute PBKDF2.
+- [x] Publish ADR-013 defining the fixed Argon2id research profile and password input policy.
+- [ ] Select and review a browser Argon2id implementation for ADR-013; do not silently substitute PBKDF2.
 - [ ] Complete enhanced review of the Python cryptography package and all relevant transitive dependencies.
 - [ ] Review and approve any browser Argon2id/WASM dependency before adding it.
+- [ ] Benchmark the fixed ADR-013 profile on supported browsers and Python runtimes.
+- [ ] Implement and independently test Python/browser Argon2id adapters before enabling password mode.
 - [ ] Benchmark and approve exact KDF parameters and input limits.
 - [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.
 - [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
@@ -108,7 +111,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Keep experimental primitive research isolated from the practical encryption path.
 - [x] Implement the initial strict random-key structural parser and serializer with shared-fixture tests.
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
-- [ ] Implement KDF adapter only after its profile is specified.
+- [ ] Implement the Python KDF adapter for the fixed ADR-013 profile after dependency and backend review.
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [x] Add initial Python test-vector tooling and automated primitive-vector checks.
 - [x] Add initial malformed-header, length, identifier, canonical-transport, and caller-supplied size-limit tests.
@@ -127,7 +130,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Implement browser modules according to ADR-009 boundaries; keep UI code separate from cryptographic and envelope logic.
 - [ ] Implement strict format parsing.
 - [ ] Integrate AES-256-GCM through the Web Crypto API.
-- [ ] Implement compatible byte handling and KDF profile.
+- [ ] Implement compatible byte handling and the fixed ADR-013 KDF profile after browser dependency admission.
 - [ ] Add clear unsupported-version and malformed-input errors.
 - [ ] Verify Python/browser agreement using independent test vectors.
 - [ ] Confirm no plaintext or password is transmitted to a server.
