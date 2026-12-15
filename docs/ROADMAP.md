@@ -19,6 +19,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-004 recording the conservative nonce-generation and per-key usage direction.
 - [x] Publish ADR-005 recording the version 1 binary envelope and canonical text transport proposal.
 - [x] Publish ADR-006 recording bounded single-shot file handling and deferring custom chunking/streaming.
+- [x] Publish ADR-007 recording layered cross-language testing and test-vector strategy.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -46,6 +47,11 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Evaluate maintained Streaming AEAD implementations for both target environments if larger-file support is required.
 - [ ] Do not design a custom chunked AES-GCM construction.
 - [x] Record a draft canonical binary envelope and exact AAD byte range in ADR-005.
+- [x] Record the cross-language compatibility and test-vector strategy in ADR-007.
+- [ ] Define and publish a JSON schema for CVX test vectors.
+- [ ] Integrate applicable NIST GCM and Project Wycheproof vectors with provenance tracking.
+- [ ] Create independently verified AES-GCM and CVX envelope known-answer vectors.
+- [ ] Implement Python/browser cross-decryption, parser-negative, and canonical Base64url tests.
 - [ ] Independently review the envelope and validate it with cross-language test vectors.
 - [ ] Define maximum encoded and decoded sizes before implementation.
 - [x] Record fresh-key-per-object direction for the initial random-key prototype.
@@ -82,6 +88,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Add a separate experimental-core interface only if research justifies it.
 - [ ] Add test-vector tooling.
 - [ ] Add malformed-input and resource-limit tests.
+- [ ] Add the Python primitive and envelope test suites defined by ADR-007.
 - [ ] Implement bounded single-shot file I/O with raw-byte preservation and staged decryption output after limits are measured.
 
 **Exit criteria:** Reproducible, reviewable research harness. It is not a production cipher.
@@ -97,6 +104,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Add clear unsupported-version and malformed-input errors.
 - [ ] Verify Python/browser agreement using independent test vectors.
 - [ ] Confirm no plaintext or password is transmitted to a server.
+- [ ] Add the browser primitive and envelope test suites defined by ADR-007.
 - [ ] Implement the same measured file-size limit and staged output behavior as the Python prototype.
 
 **Exit criteria:** Both implementations agree on all published test vectors and reject invalid cases consistently.
