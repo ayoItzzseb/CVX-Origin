@@ -21,6 +21,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-006 recording bounded single-shot file handling and deferring custom chunking/streaming.
 - [x] Publish ADR-007 recording layered cross-language testing and test-vector strategy.
 - [x] Publish ADR-008 recording dependency admission, integrity, vulnerability response, and build provenance policy.
+- [x] Publish ADR-009 recording the Python/browser implementation architecture and target repository layout.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -85,7 +86,10 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 **Status: Planned**
 
-- [ ] Create package structure and development tooling.
+- [ ] Create the target Python package structure and development tooling.
+- [ ] Create the target browser application structure and development tooling.
+- [ ] Define shared module boundaries for validation, envelope codec, key management, AEAD adapters, file handling, and error handling.
+- [ ] Keep experimental primitive research isolated from the practical encryption path.
 - [ ] Implement strict parsing and serialization tests.
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
 - [ ] Implement KDF adapter only after its profile is specified.
@@ -102,6 +106,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 **Status: Planned**
 
 - [ ] Build a standalone local-first browser interface.
+- [ ] Implement browser modules according to ADR-009 boundaries; keep UI code separate from cryptographic and envelope logic.
 - [ ] Implement strict format parsing.
 - [ ] Integrate AES-256-GCM through the Web Crypto API.
 - [ ] Implement compatible byte handling and KDF profile.
