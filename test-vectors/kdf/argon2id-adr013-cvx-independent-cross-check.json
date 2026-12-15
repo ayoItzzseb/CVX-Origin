@@ -13,7 +13,7 @@
     "source_vector_id": "locally-generated-and-cross-checked",
     "license_or_terms": "Original CVX test fixture; Argon2id algorithm parameters follow RFC 9106.",
     "imported_on": "2026-12-15",
-    "notes": "Expected output was independently computed with cryptography Argon2id and argon2-cffi low_level.hash_secret_raw; both implementations returned the same 32-byte output. Test-only password and salt; never use as production credentials."
+    "notes": "Expected output was independently computed with cryptography Argon2id and argon2-cffi low_level.hash_secret_raw; both implementations returned the same 32-byte output. Development environment versions: cryptography 46.0.4 and argon2-cffi 25.1.0. The repository CI uses its separately pinned cryptography version and must verify the fixture there. Test-only password and salt; never use as production credentials."
   },
   "input": {
     "password_utf8_hex": "43565820726573656172636820766563746f7220cf80",
