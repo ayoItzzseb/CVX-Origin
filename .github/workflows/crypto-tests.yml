@@ -19,6 +19,14 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: Set up Node.js for browser KDF input tests
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+
+      - name: Run browser KDF input validation tests
+        run: node --test browser-research/argon2id.test.mjs
+
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
