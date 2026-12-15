@@ -51,7 +51,11 @@ The proposed system has the following logical boundaries:
 | Python implementation | Reference implementation | Not started |
 | Browser implementation | Interoperable local implementation | Not started |
 
-## 5. Security model to develop
+## 5. Research foundation
+
+See [RESEARCH-FOUNDATION.md](RESEARCH-FOUNDATION.md) for the project's educational review of construction families, mathematical vocabulary, analysis concepts, and candidate-selection criteria. It does not select or approve a cipher architecture.
+
+## 6. Security model to develop
 
 See [THREAT-MODEL.md](THREAT-MODEL.md) for the initial project threat model. It is a research draft, not evidence that any candidate meets its objectives.
 
