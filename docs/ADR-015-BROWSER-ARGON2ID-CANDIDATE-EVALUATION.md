@@ -60,7 +60,7 @@ The project is familiar and has browser-focused WebAssembly builds, but its pack
 
 Select hash-wasm as the **preferred candidate for a controlled browser prototype only**.
 
-This is not admission of hash-wasm as an approved CVX runtime dependency. No package has yet been added to the application or lockfile.
+This is not admission of hash-wasm as an approved CVX runtime dependency. ADR-016 adds an isolated Worker prototype that imports the package name, but no package has been installed, bundled, or added to an application manifest or lockfile.
 
 The prototype must use only these fixed values from ADR-013:
 
@@ -154,8 +154,8 @@ The existing test vector is a project cross-check, not an official Argon2 test v
 - [ ] Verify package registry artifact, exact version, integrity digest, and upstream correspondence.
 - [ ] Complete embedded-source and transitive dependency license/provenance review.
 - [ ] Add a browser package manifest and lockfile only after dependency admission.
-- [ ] Implement a fixed-profile Worker adapter.
-- [ ] Add browser tests using shared KDF vectors.
+- [x] Add isolated fixed-profile Worker adapter source (ADR-016); execution remains blocked pending dependency admission.
+- [ ] Add and run browser tests using shared KDF vectors; validation-only input tests are recorded in ADR-016.
 - [ ] Verify Python/browser output equality.
 - [ ] Benchmark memory, latency, cancellation, and repeated-operation behavior on supported browsers.
 - [ ] Obtain independent implementation review before enabling password mode.
