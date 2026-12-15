@@ -58,7 +58,7 @@ The current repository has no browser implementation or browser test harness. Th
 
 Any schema error, duplicate ID, malformed record, failed primitive known-answer test, unexpected successful decryption of an invalid-tag fixture, or unexpected authentication failure in the valid fixture must fail the CI job.
 
-The first GitHub Actions run (#7) completed successfully: dependency installation, shared schema/corpus validation, and both AES-GCM primitive tests passed. See the [run result](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49472579442). CI success is conformance evidence for these specific tests only. It is not proof of cryptographic security, formal validation, or production readiness.
+The initial GitHub Actions run (#7) passed the schema/corpus validator and both AES-GCM primitive tests. The expanded suite subsequently passed in [run #48](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49473901756), including the strict Python envelope parser, serializer, and canonical transport tests. CI success is conformance evidence for these specific tests only. It is not proof of cryptographic security, formal validation, or production readiness.
 
 ## Initial repository files
 
@@ -78,7 +78,7 @@ The first GitHub Actions run (#7) completed successfully: dependency installatio
 - Browser and CVX envelope tests can be added without changing the vector contract.
 
 ### Limitations
-- Only the current AES-GCM primitive subset is exercised.
+- The current AES-GCM primitive subset and the initial project-authored random-key envelope/transport structural fixtures are exercised.
 - Python is the only executable test target at this stage.
 - Direct dependency versions are pinned, but transitive dependency hashes and a complete lockfile remain pending.
 - The initial envelope codec is structural only; it does not implement application encryption/decryption, KDF, file handling, or browser behavior.
@@ -90,6 +90,7 @@ The first GitHub Actions run (#7) completed successfully: dependency installatio
 - [x] Pin direct test dependencies.
 - [x] Add GitHub Actions workflow with read-only permissions and full-SHA action pins.
 - [x] Execute the first GitHub Actions run and inspect its result (run #7 passed).
+- [x] Expand CI to run the ADR-012 envelope, serializer, and transport suite (run #48 passed).
 - [ ] Add a fully hashed transitive dependency lock and review its provenance.
 - [ ] Add full upstream primitive-vector coverage.
 - [ ] Add browser test runner when browser implementation exists.
