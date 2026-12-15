@@ -79,7 +79,9 @@ Focus only on the practical product path.
 
 ### Practical development
 
-The next design work should evaluate candidate AEAD options for both browser and Python environments. Selection must account for maintained library support, nonce requirements, test-vector availability, failure behavior, and interoperability.
+The project has recorded a provisional AEAD/API prototype baseline in [ADR-002](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md): AES-256-GCM through browser Web Crypto and Python's cryptography package.
+
+This is not production approval. The next design work must still settle nonce lifecycle and usage limits, KDF selection, random-key management, canonical authenticated metadata, file streaming, parser limits, and cross-language tests.
 
 Password-based mode needs a separate KDF evaluation. Argon2id remains a candidate, not an approved requirement. Browser implementation availability, dependency provenance, maintenance, resource bounds, and denial-of-service considerations must be examined before selection.
 
@@ -132,6 +134,7 @@ A proposal to use a custom primitive for practical encryption must explain why e
 
 ## 9. Related documents
 
+- [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md)
 - [Standards vs custom cryptography evaluation](STANDARDS-VS-CUSTOM.md)
 - [CVX-1 threat model](THREAT-MODEL.md)
 - [CVX-1 technical specification](CVX-1-SPEC.md)
