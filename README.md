@@ -46,6 +46,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 |---|---|
 | Project scope and goals | Defined |
 | Initial architecture proposal | Draft |
+| Threat model | Draft 0.1.0 |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -187,6 +188,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [Message format proposal](docs/FORMAT.md)
 - [Development roadmap](docs/ROADMAP.md)
 - [Security policy](docs/SECURITY.md)
+- [CVX-1 threat model](docs/THREAT-MODEL.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 
