@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { argon2id } from "hash-wasm";
 
-const fixtureUrl = new URL("../../test-vectors/kdf/argon2id-adr013-cvx-independent-cross-check.json", import.meta.url);
+const fixtureUrl = new URL("../test-vectors/kdf/argon2id-adr013-cvx-independent-cross-check.json", import.meta.url);
 const fixture = JSON.parse(await readFile(fixtureUrl, "utf8"));
 
 function fromHex(value) {
