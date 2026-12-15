@@ -31,8 +31,8 @@ def load_vectors(folder: str) -> list[dict]:
 
 class EnvelopeParserVectorTests(unittest.TestCase):
     def test_binary_parser_vectors(self) -> None:
-        vectors = load_vectors("envelope")
-        self.assertTrue(vectors, "envelope vector corpus must not be empty")
+        vectors = [v for v in load_vectors("envelope") if v.get("operation") == "parse"]
+        self.assertTrue(vectors, "envelope parser vector corpus must not be empty")
         for vector in vectors:
             with self.subTest(vector=vector["id"]):
                 raw = bytes.fromhex(vector["input"]["raw_input_hex"])
@@ -47,7 +47,7 @@ class EnvelopeParserVectorTests(unittest.TestCase):
     def test_configured_size_limit_is_enforced(self) -> None:
         valid = next(
             v for v in load_vectors("envelope")
-            if v["expected"]["outcome"] == "success"
+            if v.get("operation") == "parse" and v["expected"]["outcome"] == "success"
         )
         raw = bytes.fromhex(valid["input"]["raw_input_hex"])
         with self.assertRaises(EnvelopeError):
