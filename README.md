@@ -6,6 +6,8 @@
 
 **CVX-1 · Experimental specification · Version 0.1.0**
 
+[![CVX Cryptographic Tests](https://github.com/ayoItzzseb/CVX-Origin/actions/workflows/crypto-tests.yml/badge.svg)](https://github.com/ayoItzzseb/CVX-Origin/actions/workflows/crypto-tests.yml)
+
 [![Status](https://img.shields.io/badge/status-research--only-orange)](#security-status)
 [![Specification](https://img.shields.io/badge/specification-0.1.0-purple)](docs/CVX-1-SPEC.md)
 [![Platform](https://img.shields.io/badge/implementations-Python%20%7C%20Browser-blue)](#planned-implementations)
@@ -58,7 +60,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | File handling ADR-006 | Accepted research direction; bounded single-shot prototype first, streaming deferred |
 | Cross-language test strategy ADR-007 | Accepted test strategy; initial primitive corpus added; runners and CI pending |
 | Test-vector schema and validation ADR-010 | Accepted; schema and initial AES-GCM fixtures published |
-| Automated test infrastructure ADR-011 | Python validator, primitive tests, and GitHub Actions workflow added; first CI result pending |
+| Automated test infrastructure ADR-011 | Python validator and primitive tests added; first GitHub Actions run passed |
 | Dependency and supply-chain policy ADR-008 | Accepted policy; dependency inventory, automation, and release controls pending |
 | Implementation architecture ADR-009 | Accepted architecture direction; code layout, toolchains, and implementation pending |
 | CVX-1 specification | Draft 0.1.0 |
@@ -70,7 +72,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Shared test-vector schema | Added (Draft 2020-12) |
 | AES-GCM primitive fixtures | Initial valid and invalid AES-256-GCM cases added |
 | Python vector validation | Added; schema, provenance, hex, and unique-ID checks |
-| Automated CI | GitHub Actions workflow added; first run pending |
+| Automated CI | First run passed: [GitHub Actions run #7](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49472579442) |
 | CVX envelope/cross-language vectors | Pending implementation and format validation |
 | Independent cryptanalysis | Not started |
 | Production security approval | Not granted |
