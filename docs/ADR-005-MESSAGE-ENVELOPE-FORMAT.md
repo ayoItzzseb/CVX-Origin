@@ -204,6 +204,10 @@ Those topics require separate decisions and tests. Streaming encryption must use
 - [ ] Confirm no plaintext is returned on authentication failure.
 - [ ] Obtain independent review before making any security claims.
 
+### Initial executable validation status
+
+ADR-012 now provides a Python structural parser/serializer for the random-key version 1 profile and canonical Base64url transport tests. The initial shared corpus checks a valid structure, exact AAD prefix, serialization bytes, malformed identifiers and lengths, truncation, trailing data, size limits, and non-canonical transport. The expanded Python CI suite passed in [run #48](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49473901756). This is not an independent review, does not implement AEAD decryption, and does not freeze the format. Password mode remains unavailable, and browser/cross-language validation remains outstanding.
+
 ## 11. References
 
 1. **RFC 5116: An Interface and Algorithms for Authenticated Encryption.** Defines AEAD inputs, associated-data purpose, authentication failure behavior, and nonce considerations.  
