@@ -41,7 +41,7 @@ Nothing in this draft should be treated as a final normative cryptographic stand
 | Component | Responsibility | Status |
 |---|---|---|
 | Password input | Define password bytes and limits | Unresolved |
-| Password KDF | Derive cryptographic key material | Argon2id preferred candidate; browser implementation and parameters unresolved |
+| Password KDF | Derive cryptographic key material | Fixed Argon2id research profile selected in ADR-013; implementation and activation pending |
 | Key separation | Derive independent subkeys where required | Candidate: HKDF-SHA-256 |
 | Practical encryption | Established AEAD integration | Recommended direction; algorithm/library not selected |
 | Experimental core | Original encryption construction | Research-only; not designed |
@@ -56,9 +56,9 @@ See [ADR-001: Cryptographic Direction](ADR-001-CRYPTOGRAPHIC-DIRECTION.md) for t
 
 See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md) for the provisional AES-256-GCM prototype profile and browser/Python API pairing.
 
-See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the preferred Argon2id direction, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
+See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) and [ADR-013: Argon2id Password KDF Profile](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md) for the fixed Argon2id research parameters, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
 
-See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking. See [ADR-007: Cross-Language Compatibility and Test Vector Strategy](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for layered testing, deterministic vectors, and interoperability requirements. See [ADR-008: Cryptographic Dependency and Software Supply-Chain Policy](ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md) for dependency admission, pinning, vulnerability response, browser delivery, and release-integrity requirements. See [ADR-009: Implementation Architecture and Repository Structure](ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md) for module boundaries, shared test-vector contracts, and separation of practical encryption from research-only experiments. See [ADR-010: Test Vector Schema and Validation Framework](ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md) for the JSON Schema record format, upstream provenance requirements, and initial AES-GCM corpus. See [ADR-011: Automated Test Infrastructure](ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md) for the Python corpus validator, primitive-vector tests, and GitHub Actions CI. See [ADR-012: Strict Envelope Parser and Serialization Tests](ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md) for the initial random-key structural parser, serializer, canonical transport codec, and shared fixtures.
+See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking. See [ADR-007: Cross-Language Compatibility and Test Vector Strategy](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for layered testing, deterministic vectors, and interoperability requirements. See [ADR-008: Cryptographic Dependency and Software Supply-Chain Policy](ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md) for dependency admission, pinning, vulnerability response, browser delivery, and release-integrity requirements. See [ADR-009: Implementation Architecture and Repository Structure](ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md) for module boundaries, shared test-vector contracts, and separation of practical encryption from research-only experiments. See [ADR-010: Test Vector Schema and Validation Framework](ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md) for the JSON Schema record format, upstream provenance requirements, and initial AES-GCM corpus. See [ADR-011: Automated Test Infrastructure](ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md) for the Python corpus validator, primitive-vector tests, and GitHub Actions CI. See [ADR-012: Strict Envelope Parser and Serialization Tests](ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md) for the initial random-key structural parser, serializer, canonical transport codec, and shared fixtures. See [ADR-013: Argon2id Password KDF Profile](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md) for the fixed research KDF profile and password-mode activation gates.
 
 These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, file-size limits, streaming design, or production security status.
 
@@ -95,7 +95,7 @@ The provisional password-processing direction is:
 - Generate a fresh 16-byte salt with a platform CSPRNG for each password-encryption operation.
 - Derive 32 bytes for the provisional AES-256-GCM key profile.
 
-No exact Argon2id memory, pass, or lane settings are approved. The previously discussed 16-byte salt, 64 MiB memory, 3 passes, 1 lane, and 32-byte output combination remains an unapproved draft. See [ADR-003](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the full decision and required work.
+The fixed research profile is Argon2id version 19, 65,536 KiB memory, 3 passes, 4 lanes, a 16-byte salt, and 32-byte output, as defined in [ADR-013](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md). The earlier 1-lane combination is superseded. The profile is not enabled until both implementations, dependencies, vectors, and resource behavior pass review.
 
 ## 9. Key separation
 
@@ -155,7 +155,7 @@ Random values must come from a cryptographically secure random-number generator 
 
 The current version 1 envelope proposal is defined in [ADR-005](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) and summarized in [FORMAT.md](FORMAT.md). It uses explicit format, suite, key-mode, and KDF-profile identifiers; a fixed 19-byte header; a mode-dependent salt; a 12-byte nonce; and a length-prefixed AEAD output containing ciphertext followed by the 16-byte GCM tag. The AAD is the exact original byte sequence from the start of the envelope through the nonce. The canonical text transport is `cvx1:` followed by unpadded Base64url.
 
-This remains a draft proposal. Password-mode profile ID 0x01 is reserved until the exact Argon2id profile and browser/Python implementations are reviewed. Maximum message sizes and streaming remain unresolved.
+This remains a draft proposal. Password-mode profile ID 0x01 is defined by ADR-013 but remains unavailable until the Python/browser implementations, dependencies, test vectors, and resource behavior are reviewed. Maximum message sizes and streaming remain unresolved.
 
 ## 14. Cross-language requirements
 
@@ -168,7 +168,7 @@ Python and JavaScript implementations must agree on:
 - Encryption and decryption results.
 - Authentication and error behavior.
 
-The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification. ADR-007 separates primitive known-answer tests, envelope/serialization tests, cross-language tests, and application behavior tests. Fixed keys and nonces may appear in deterministic test fixtures only; they must never be reused as production defaults. Password-mode vectors must wait until an exact KDF profile is approved. Test success demonstrates conformance only to the tested cases, not cryptographic security.
+The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification. ADR-007 separates primitive known-answer tests, envelope/serialization tests, cross-language tests, and application behavior tests. Fixed keys and nonces may appear in deterministic test fixtures only; they must never be reused as production defaults. Password-mode vectors must wait until both implementations can consume the exact ADR-013 profile. Test success demonstrates conformance only to the tested cases, not cryptographic security.
 
 ## 15. Performance, file handling, and resource limits
 
@@ -193,7 +193,7 @@ A parser must reject unsupported or excessive resource parameters before perform
 The following are intentionally unresolved:
 
 1. What security model and threat model should CVX target?
-2. Which exact Argon2id profile and browser implementation can be supported safely and consistently?
+2. Which browser Argon2id implementation can be admitted and supported safely and consistently for the profile defined in ADR-013?
 3. Should a separately identified PBKDF2 profile be supported for environments that cannot run the reviewed Argon2id implementation?
 4. What password byte-length limits and runtime support policy are appropriate?
 5. What reviewed random-key export, backup, and transfer workflow should be provided?
