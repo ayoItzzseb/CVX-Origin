@@ -56,6 +56,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Nonce lifecycle ADR-004 | Accepted conservative prototype direction; implementation remains open |
 | Message envelope ADR-005 | Accepted draft binary and text envelope direction; validation remains open |
 | File handling ADR-006 | Accepted research direction; bounded single-shot prototype first, streaming deferred |
+| Cross-language test strategy ADR-007 | Accepted test strategy; vector schema, corpus, and CI implementation pending |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -85,7 +86,7 @@ ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototy
 
 ADR-006 records the initial file-handling direction: bounded single-shot AES-256-GCM file operations only, with the maximum size set after browser/Python memory testing. CVX will not invent its own chunked AES-GCM format. A future streaming mode requires a separately reviewed Streaming AEAD construction and compatible, maintained implementations. Decryption output must be staged and published only after the complete operation succeeds. These are research decisions, not production security approval.
 
-See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), and [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for the recorded decisions.
+See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md), and [ADR-007: Cross-Language Compatibility and Test Vector Strategy](docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for the recorded decisions.
 
 The proposed system separates independently testable components:
 
@@ -96,6 +97,7 @@ The proposed system separates independently testable components:
 - **Serialization:** define a versioned, unambiguous message envelope.
 - **File handling:** preserve raw bytes, enforce measured size limits, and stage outputs until authentication succeeds.
 - **Implementations:** keep the Python and JavaScript implementations behaviorally consistent.
+- **Compatibility testing:** verify primitive APIs, envelope bytes, transport encoding, and failure cases with independent known-answer vectors.
 
 ## Message format concept
 
@@ -154,6 +156,7 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
     │   ├── ADR-004-NONCE-LIFECYCLE.md
     │   ├── ADR-005-MESSAGE-ENVELOPE-FORMAT.md
     │   ├── ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md
+    │   ├── ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md
     │   ├── CVX-1-SPEC.md
     │   ├── FORMAT.md
     │   ├── ROADMAP.md
@@ -197,6 +200,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [ADR-004: Nonce Lifecycle and Per-Key Usage](docs/ADR-004-NONCE-LIFECYCLE.md)
 - [ADR-005: CVX Message Envelope Format](docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md)
 - [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md)
+- [ADR-007: Cross-Language Compatibility and Test Vector Strategy](docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
 - [Message format proposal](docs/FORMAT.md)
 - [Development roadmap](docs/ROADMAP.md)
