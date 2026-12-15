@@ -1,0 +1,179 @@
+# CVX-1 Technical Specification
+
+**Project:** CVX: Origin  
+**Document version:** 0.1.0  
+**Status:** Experimental research proposal  
+**Last updated:** 2026-12-15
+
+> [!WARNING]
+> This document does not specify a completed or secure cipher. The original encryption construction has not been designed, selected, implemented, or reviewed. This specification is a research framework only. Do not use prototypes based on it to protect sensitive information.
+
+## 1. Scope
+
+CVX-1 is the working name for the first candidate construction investigated by CVX: Origin. The project aims to research an original encryption construction and provide interoperable implementations in Python and JavaScript.
+
+This document distinguishes:
+- **Requirements:** properties the project intends to require.
+- **Proposals:** possible components under consideration.
+- **Unresolved questions:** decisions that must not be guessed by implementers.
+
+Nothing in this draft should be treated as a final normative cryptographic standard.
+
+## 2. Goals
+
+1. Define a precise, reviewable algorithm specification.
+2. Define an unambiguous, versioned message format.
+3. Support independent Python and browser implementations.
+4. Provide reproducible test vectors.
+5. Document assumptions, limitations, and security claims.
+6. Obtain independent cryptographic review before any stable-release decision.
+
+## 3. Non-goals
+
+- Claiming that a new design is automatically safer than established algorithms.
+- Replacing established cryptography before the new construction has earned confidence.
+- Hiding the algorithm as a security measure.
+- Treating Base64, obfuscation, or a custom file extension as encryption.
+- Claiming production readiness based on self-generated tests alone.
+
+## 4. System components
+
+The proposed system has the following logical boundaries:
+
+| Component | Responsibility | Status |
+|---|---|---|
+| Password input | Define password bytes and limits | Unresolved |
+| Password KDF | Derive cryptographic key material | Candidate: Argon2id |
+| Key separation | Derive independent subkeys where required | Candidate: HKDF-SHA-256 |
+| Experimental core | Original encryption construction | Not designed |
+| Authentication | Detect unauthorized modification | Candidate: reviewed MAC or AEAD design |
+| Serialization | Canonical message encoding | Draft in FORMAT.md |
+| Python implementation | Reference implementation | Not started |
+| Browser implementation | Interoperable local implementation | Not started |
+
+## 5. Security model to develop
+
+Before a candidate construction is selected, the project must define:
+- The assets and messages being protected.
+- The capabilities of an attacker.
+- Whether attackers can choose plaintexts or request encryptions.
+- Whether attackers can modify, replay, truncate, or reorder messages.
+- The consequences of password guessing and weak passwords.
+- The intended confidentiality and integrity properties.
+- The limits of the implementation environment, including browser and desktop side channels.
+
+A candidate must be evaluated against a clearly stated security goal. Terms such as IND-CPA, IND-CCA, and authenticated encryption should be used precisely and only where the relevant model and argument apply.
+
+## 6. Password-based key derivation
+
+Argon2id is a candidate password-based key derivation function because it is designed to make large-scale password guessing more costly.
+
+The initial research configuration discussed by the project is:
+- Salt: 16 bytes.
+- Memory: 64 MiB.
+- Iterations: 3.
+- Parallelism: 1.
+- Output length: 32 bytes.
+
+These are provisional research values, not a universal recommendation. They require benchmarking on supported devices, review of current guidance, parameter bounds, and denial-of-service analysis before adoption.
+
+The specification must define password text encoding, normalization policy, maximum input length, KDF version, parameter serialization, and handling of unsupported parameters.
+
+## 7. Key separation
+
+HKDF-SHA-256 is a candidate for deriving domain-separated subkeys from suitable key material. The final specification must define the exact input key material, salt and context/info strings, output lengths, and key lifecycle.
+
+Encryption and authentication must never accidentally reuse the same key. The final design must also explain whether a separate MAC is necessary or whether an established authenticated-encryption construction is more appropriate.
+
+## 8. Experimental encryption core
+
+The central research objective is an original construction. No specific mathematical design is approved in version 0.1.0.
+
+A future candidate specification must define, without ambiguity:
+- State size and representation.
+- Key and nonce inputs.
+- Initialization.
+- Every transformation and its exact arithmetic domain.
+- Round structure and constants.
+- Encryption and decryption behavior.
+- Input-length handling and padding, if any.
+- Domain separation.
+- Known security assumptions.
+- Known and investigated attack classes.
+- Test vectors sufficient for independent implementation.
+
+A candidate must not be described as secure merely because its operations appear complex or because a prototype can reverse its own output.
+
+## 9. Authentication and failure behavior
+
+Message integrity is a required design goal. The project will evaluate established authenticated-encryption and authentication constructions rather than assume that a custom encryption core provides integrity.
+
+The final design must specify:
+- Exactly which bytes are authenticated.
+- Tag length and comparison behavior.
+- How malformed headers are rejected.
+- How authentication failures are handled.
+- That plaintext is not released before successful authentication.
+- Whether replay protection is in scope.
+
+The project must avoid error behavior that leaks secret-dependent information.
+
+## 10. Nonce and randomness requirements
+
+Nonce requirements depend on the final construction and cannot be fixed before that construction exists. The final specification must define nonce size, generation, uniqueness requirements, collision analysis, and failure behavior.
+
+Random values must come from a cryptographically secure random-number generator provided by the platform. General-purpose pseudo-random functions are not acceptable substitutes.
+
+## 11. Cross-language requirements
+
+Python and JavaScript implementations must agree on:
+- Password-to-byte conversion.
+- KDF parameters and output.
+- Key derivation and domain separation.
+- Nonce and salt interpretation.
+- Binary serialization.
+- Encryption and decryption results.
+- Authentication and error behavior.
+
+The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification.
+
+## 12. Performance and resource limits
+
+The final specification must define safe bounds for:
+- Input message size.
+- Password size.
+- KDF memory and iteration parameters.
+- Encoded message size.
+- Browser memory use.
+- Processing time and cancellation behavior.
+
+A parser must reject unsupported or excessive resource parameters before performing expensive operations.
+
+## 13. Open questions
+
+The following are intentionally unresolved:
+
+1. What security model and threat model should CVX target?
+2. What candidate construction, if any, has a defensible security rationale?
+3. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
+4. Which established authentication or AEAD component should be used during research?
+5. What nonce requirements follow from the selected construction?
+6. What exact binary encoding and canonicalization rules are needed?
+7. What independent expertise is required before a release decision?
+
+## 14. Versioning
+
+Changes to the message format and changes to the cryptographic construction must be versioned separately or unambiguously linked. Implementations must reject unknown versions and algorithm identifiers rather than silently guessing.
+
+A stable version must not be declared until the design, format, test vectors, security analysis, and independent review are complete.
+
+## 15. References
+
+The project should consult current primary specifications and expert guidance, including:
+- RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications.
+- RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF).
+- NIST SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC.
+- NIST SP 800-57: Recommendation for Key Management.
+- The Cryptographic Engineering and academic cryptanalysis literature relevant to any future candidate.
+
+References are starting points for research, not endorsements of CVX-1.
