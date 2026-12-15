@@ -1,6 +1,6 @@
 # ADR-011: Automated Test Infrastructure
 
-**Status:** Accepted initial Python validation and CI baseline; browser testing pending  
+**Status:** Accepted initial Python validation and CI baseline; first GitHub Actions run passed; browser testing pending  
 **Version:** 1.0  
 **Date:** 2026-12-15
 
@@ -58,7 +58,7 @@ The current repository has no browser implementation or browser test harness. Th
 
 Any schema error, duplicate ID, malformed record, failed primitive known-answer test, unexpected successful decryption of an invalid-tag fixture, or unexpected authentication failure in the valid fixture must fail the CI job.
 
-CI success is conformance evidence for these specific tests only. It is not proof of cryptographic security, formal validation, or production readiness.
+The first GitHub Actions run (#7) completed successfully: dependency installation, shared schema/corpus validation, and both AES-GCM primitive tests passed. See the [run result](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49472579442). CI success is conformance evidence for these specific tests only. It is not proof of cryptographic security, formal validation, or production readiness.
 
 ## Initial repository files
 
@@ -87,7 +87,7 @@ CI success is conformance evidence for these specific tests only. It is not proo
 - [x] Add Python AES-GCM valid and invalid fixture tests.
 - [x] Pin direct test dependencies.
 - [x] Add GitHub Actions workflow with read-only permissions and full-SHA action pins.
-- [ ] Execute the first GitHub Actions run and inspect its result.
+- [x] Execute the first GitHub Actions run and inspect its result (run #7 passed).
 - [ ] Add a fully hashed transitive dependency lock and review its provenance.
 - [ ] Add full upstream primitive-vector coverage.
 - [ ] Add browser test runner when browser implementation exists.
