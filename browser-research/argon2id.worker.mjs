@@ -1,9 +1,9 @@
 /** Dedicated worker for the CVX ADR-013 Argon2id research profile.
  *
- * The package import is intentionally unresolved until dependency admission
- * supplies a reviewed, integrity-pinned local installation.
+ * The dependency is resolved from the exact npm-installed package in the
+ * isolated research harness. It is not loaded from a CDN.
  */
-import { argon2id } from "hash-wasm";
+import { argon2id } from "./node_modules/hash-wasm/dist/index.esm.js";
 
 const PROFILE = Object.freeze({
   iterations: 3,
