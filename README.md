@@ -51,6 +51,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Construction-family comparison | Draft 0.1.0 |
 | Standards vs custom cryptography evaluation | Draft 0.1.0 |
 | Cryptographic direction ADR-001 | Accepted as a research-direction recommendation |
+| AEAD/API baseline ADR-002 | Accepted provisionally for prototype planning |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
@@ -74,7 +75,11 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 
 ## Architecture under investigation
 
-The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track. This does not select a particular AEAD algorithm, library, KDF, streaming design, or message envelope.
+The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track.
+
+ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. This is not a frozen wire format or production security approval. Nonce lifecycle, password KDF, key management, large-file streaming, and exact envelope encoding remain open.
+
+See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md) and [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md) for the recorded decisions.
 
 The proposed system separates independently testable components:
 
