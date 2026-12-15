@@ -23,7 +23,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish the initial cryptographic research foundation.
 - [x] Publish the initial SPN, Feistel, and permutation/sponge comparison.
 - [ ] Review established cryptographic design principles in depth.
-- [ ] Compare a standards-based authenticated-encryption path with the custom-primitive path.
+- [x] Publish the standards-based authenticated-encryption vs custom-primitive evaluation.
+- [ ] Select the practical research direction after reviewing platform and implementation constraints.
 - [ ] Refine the intended security model against the threat model.
 - [ ] Study relevant known attacks and failure modes.
 - [ ] Document candidate design hypotheses only after comparative research.
@@ -36,7 +37,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 **Status: Planned**
 
-- [ ] Compare candidate directions against the threat model.
+- [ ] Compare candidate directions against the threat model using the evaluation document.
 - [ ] Decide whether a new primitive is necessary before drafting a concrete candidate.
 - [ ] Identify likely attack surfaces.
 - [ ] Define what evidence would falsify each candidate.
