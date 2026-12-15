@@ -64,6 +64,11 @@ class EnvelopeParserVectorTests(unittest.TestCase):
         )
         self.assertEqual(actual.hex(), vector["expected"]["envelope_hex"])
 
+    def test_transport_size_limit_is_enforced_before_decode(self) -> None:
+        text = "cvx1:" + ("A" * 100)
+        with self.assertRaises(EnvelopeError):
+            decode_transport(text, max_envelope_size=47)
+
     def test_transport_vectors(self) -> None:
         vectors = load_vectors("transport")
         self.assertTrue(vectors, "transport vector corpus must not be empty")
