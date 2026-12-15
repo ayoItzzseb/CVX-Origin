@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ayoItzzseb/CVX-Origin/blob/main/test-vectors/schema/cvx-test-vector.schema.json",
+  "title": "CVX Test Vector Record",
+  "description": "Language-neutral test vector record for CVX primitive, envelope, transport, negative, and application tests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "category",
+    "description",
+    "provenance",
+    "input",
+    "expected"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,95}$"
+    },
+    "category": {
+      "enum": [
+        "primitive",
+        "envelope",
+        "transport",
+        "negative",
+        "application"
+      ]
+    },
+    "algorithm": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "encrypt",
+        "decrypt",
+        "parse",
+        "serialize",
+        "encode",
+        "decode",
+        "validate",
+        "application"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "source_name",
+        "source_url",
+        "source_revision",
+        "source_vector_id",
+        "license_or_terms",
+        "imported_on"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "upstream",
+            "cvx"
+          ]
+        },
+        "source_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_vector_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_or_terms": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imported_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "description": "Exact operation inputs. Binary values are lowercase hexadecimal strings.",
+      "additionalProperties": false,
+      "properties": {
+        "key_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "nonce_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "aad_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "plaintext_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "ciphertext_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "tag_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "envelope_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "transport_text": {
+          "type": "string"
+        },
+        "raw_input_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "success",
+            "reject",
+            "authentication_failure"
+          ]
+        },
+        "plaintext_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "ciphertext_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "tag_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "envelope_hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "transport_text": {
+          "type": "string"
+        },
+        "failure_stage": {
+          "enum": [
+            "input_validation",
+            "header_parse",
+            "transport_decode",
+            "key_derivation",
+            "aead_authentication",
+            "application_policy"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "reject",
+                  "authentication_failure"
+                ]
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "plaintext_hex"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{2})*$"
+    }
+  }
+}
