@@ -1,0 +1,4 @@
+# Direct development/test dependencies only.
+# This is not yet a complete transitive lockfile; see ADR-011 and ADR-008.
+cryptography==51.0.1
+jsonschema==4.26.0
