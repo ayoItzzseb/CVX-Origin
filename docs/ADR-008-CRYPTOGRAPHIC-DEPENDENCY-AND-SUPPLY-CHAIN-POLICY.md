@@ -237,7 +237,8 @@ No exception may silently authorize an unreviewed cryptographic primitive or an 
 - [ ] Review all transitive dependencies and install/build scripts.
 - [ ] Enable GitHub dependency graph, Dependabot alerts, and update pull requests where available.
 - [ ] Add dependency and license checks to CI.
-- [ ] Pin third-party GitHub Actions to full commit SHAs.
+- [x] Pin the initial third-party GitHub Actions workflow dependencies to full commit SHAs.
+- [ ] Add a fully hashed transitive Python dependency lock and review its provenance.
 - [ ] Add a restrictive browser Content Security Policy and verify offline operation.
 - [ ] Generate an SPDX or CycloneDX SBOM for release artifacts.
 - [ ] Define vulnerability triage and security-advisory response expectations.
