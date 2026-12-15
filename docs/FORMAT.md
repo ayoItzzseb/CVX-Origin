@@ -1,84 +1,78 @@
 # CVX Message Format Proposal
 
-**Status:** Draft concept  
-**Applies to:** CVX-1 research  
-**Version:** 0.1.0
+**Status:** Draft 0.2.0; aligned with ADR-005  
+**Applies to:** CVX: Origin envelope version 1  
+**Last updated:** 2026-12-15
 
 > [!WARNING]
-> This is a proposal, not a frozen interoperable format. Do not build production systems or assume cryptographic safety from this document.
+> This is an experimental format proposal, not a frozen interoperable standard or security certification. Do not use prototypes based on it to protect sensitive information.
 
-## 1. Goals
+## 1. Purpose
 
-The message envelope should be:
-- Versioned.
-- Unambiguous.
-- Portable as text.
-- Parseable by Python and browser implementations.
-- Explicit about algorithm and KDF identifiers.
-- Strictly bounded to avoid parser and resource-exhaustion problems.
+The CVX envelope defines a portable representation for one encrypted object. It is designed for matching Python and browser implementations and uses the provisional AES-256-GCM profile recorded in ADR-002.
 
-## 2. Illustrative text wrapper
+The envelope is a serialization format, not a cipher. The original-primitive research track is separate from the practical AEAD suite.
 
-```text
------BEGIN CIPHERVAULT CVX-----
+The normative draft layout and rules are recorded in [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md). This document is a short companion overview.
 
-Version: 1
-Algorithm: CVX-1
-Encoding: Base64
+## 2. Binary layout
 
-<BASE64_PAYLOAD>
+Version 1 uses this exact field order:
 
------END CIPHERVAULT CVX-----
-```
-
-The wrapper is for human recognition and transport. The binary payload is intended to be authoritative; duplicated header text must either be strictly checked against the payload or removed from the final format.
-
-## 3. Binary envelope proposal
-
-The following fields are under consideration:
-
-| Field | Proposed size | Notes |
+| Field | Size | Version 1 rule |
 |---|---:|---|
-| Magic | 4 bytes | Identifies the CVX envelope |
-| Format version | 1 byte | Envelope version |
-| Algorithm ID | 1 byte | Must identify an explicitly supported construction |
-| KDF ID | 1 byte | Identifies the password KDF |
-| Flags | 1 byte | Reserved; unknown flags must be rejected |
-| KDF parameters | TBD | Exact encoding is not yet defined |
-| Salt | TBD | Size follows the selected KDF profile |
-| Nonce | TBD | Size and semantics depend on the final construction |
-| Ciphertext length | TBD | Must have a fixed, specified integer encoding |
-| Ciphertext | Variable | Encrypted payload |
-| Authentication data | TBD | Exact tag and authenticated bytes remain unresolved |
+| Magic | 4 bytes | CVX followed by 0x00 |
+| Format version | 1 byte | 0x01 |
+| AEAD suite ID | 1 byte | 0x01 = provisional AES-256-GCM |
+| Key mode ID | 1 byte | 0x01 password; 0x02 random key |
+| KDF profile ID | 1 byte | 0x00 none; 0x01 reserved Argon2id profile |
+| Flags | 1 byte | Must be 0x00 |
+| Salt length | 1 byte | 16 in password mode; 0 in random-key mode |
+| Nonce length | 1 byte | 12 |
+| AEAD output length | 8 bytes | Unsigned big-endian; includes tag |
+| Salt | Variable | Password mode only |
+| Nonce | 12 bytes | Required |
+| AEAD output | Variable | Ciphertext followed by 16-byte GCM tag |
 
-Earlier brainstorming mentioned a 16-byte salt, 16-byte nonce, 12-byte parameter block, 8-byte big-endian ciphertext length, and 32-byte HMAC-SHA-256 tag. These values are **not approved requirements** and must not be treated as interoperable format rules.
+The fixed header is 19 bytes. In password mode, the salt is 16 bytes. In random-key mode, no salt bytes are present. The 96-bit nonce follows the salt in both modes.
 
-## 4. Encoding
+The 64-bit length field counts ciphertext plus tag, not the header or nonce. It does not authorize implementations to allocate arbitrarily large buffers. A separate resource-limit decision must define practical maxima.
 
-Base64 is the proposed initial text transport encoding. The final specification must decide whether standard Base64 or Base64url is used, whether padding is required, how whitespace is handled, and whether multiple lines are permitted.
+## 3. Authenticated metadata
 
-Base64 does not provide confidentiality, authenticity, or integrity.
+The AES-GCM additional authenticated data (AAD) is the exact byte sequence from the first magic byte through the final nonce byte:
 
-## 5. Parser requirements
+    fixed header || salt || nonce
 
-A future parser should:
-- Validate the exact magic and supported version.
-- Reject unknown algorithm IDs and unsupported flags.
-- Validate all lengths before allocation.
-- Reject truncated and trailing data unless explicitly allowed.
-- Enforce strict maximum message and KDF parameter limits.
-- Reject non-canonical encodings if canonical encoding is required.
-- Avoid attempting decryption when the envelope is malformed.
-- Avoid revealing whether a password guess was close to correct.
+Implementations authenticate the original parsed bytes. They must not parse and re-serialize metadata into a different representation before creating AAD.
 
-## 6. Canonicalization and authentication
+The AEAD output is stored as ciphertext immediately followed by the 16-byte authentication tag. There is no separate HMAC field.
 
-The final format must define the exact byte sequence authenticated by the selected integrity mechanism. Header interpretation must not permit alternate encodings of the same logical message to bypass integrity checks.
+## 4. Canonical text transport
 
-No final authentication layout is specified in this draft.
+The text representation is:
 
-## 7. Compatibility policy
+    cvx1:<UNPADDED_BASE64URL_BINARY_ENVELOPE>
 
-A version or algorithm identifier must never be guessed. Implementations should fail closed on unknown values and provide a clear unsupported-version message.
+The prefix is exactly lowercase ASCII cvx1:. The payload uses the Base64url alphabet from RFC 4648 section 5. Padding is omitted. No whitespace, line breaks, or extra header fields are permitted. Non-canonical encodings are rejected. The binary envelope must still pass all structural checks after decoding.
 
-Any incompatible change must receive a new version identifier and documented migration guidance.
+Base64url is transport encoding only. It is not encryption or authentication.
+
+## 5. Important unresolved work
+
+- Exact Argon2id profile and browser dependency.
+- Maximum encoded and decoded message sizes.
+- Streaming and large-file support.
+- Key export, backup, and recovery workflow.
+- Independent format review and cross-language test vectors.
+
+Password-mode KDF profile ID 0x01 is reserved and must not be enabled until ADR-003's profile and both implementations are validated.
+
+## 6. References
+
+- [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md)
+- [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENTATION-BASELINE.md)
+- [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md)
+- [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md)
+- [RFC 5116: Authenticated Encryption](https://www.rfc-editor.org/rfc/rfc5116.html)
+- [RFC 4648: Base64url](https://www.rfc-editor.org/rfc/rfc4648.html)
