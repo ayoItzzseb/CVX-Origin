@@ -138,6 +138,9 @@ def decode_transport(text: str, *, max_envelope_size: int) -> bytes:
     if not text.startswith(TRANSPORT_PREFIX):
         raise EnvelopeError("Invalid transport prefix.")
     payload = text[len(TRANSPORT_PREFIX):]
+    max_encoded_length = (max_envelope_size * 4 + 2) // 3
+    if len(payload) > max_encoded_length:
+        raise EnvelopeError("Encoded envelope exceeds the configured size limit.")
     if not payload or _BASE64URL_RE.fullmatch(payload) is None:
         raise EnvelopeError("Invalid Base64url payload.")
 
