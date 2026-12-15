@@ -40,7 +40,7 @@ All multi-byte integers use network byte order (big-endian). Fields appear in ex
 | 2 | Format version | 1 byte | 0x01 |
 | 3 | AEAD suite ID | 1 byte | 0x01 = provisional AES-256-GCM |
 | 4 | Key mode ID | 1 byte | 0x01 = password-derived; 0x02 = random key |
-| 5 | KDF profile ID | 1 byte | 0x00 = none; 0x01 = reserved Argon2id profile |
+| 5 | KDF profile ID | 1 byte | 0x00 = none; 0x01 = Argon2id profile defined by ADR-013 |
 | 6 | Flags | 1 byte | 0x00 only; all other values rejected |
 | 7 | Salt length | 1 byte | 16 in password mode; 0 in random-key mode |
 | 8 | Nonce length | 1 byte | 12 |
