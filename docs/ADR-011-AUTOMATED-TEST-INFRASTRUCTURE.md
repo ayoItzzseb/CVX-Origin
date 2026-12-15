@@ -64,6 +64,8 @@ The first GitHub Actions run (#7) completed successfully: dependency installatio
 
 - `scripts/validate_test_vectors.py`: strict corpus and schema validator.
 - `tests/test_primitive_vectors.py`: AES-256-GCM known-answer and negative tests.
+- `tests/test_envelope_vectors.py`: shared binary envelope, serializer, and canonical transport tests.
+- `python/src/cvx_origin/envelope.py`: initial strict structural codec (see ADR-012).
 - `requirements-dev.txt`: pinned direct test dependencies.
 - `.github/workflows/crypto-tests.yml`: automated validation workflow.
 
@@ -79,7 +81,7 @@ The first GitHub Actions run (#7) completed successfully: dependency installatio
 - Only the current AES-GCM primitive subset is exercised.
 - Python is the only executable test target at this stage.
 - Direct dependency versions are pinned, but transitive dependency hashes and a complete lockfile remain pending.
-- No application encryption, decryption, KDF, envelope, file, or browser implementation is being claimed.
+- The initial envelope codec is structural only; it does not implement application encryption/decryption, KDF, file handling, or browser behavior.
 
 ## Required work
 
@@ -91,7 +93,8 @@ The first GitHub Actions run (#7) completed successfully: dependency installatio
 - [ ] Add a fully hashed transitive dependency lock and review its provenance.
 - [ ] Add full upstream primitive-vector coverage.
 - [ ] Add browser test runner when browser implementation exists.
-- [ ] Add CVX envelope/parser tests after the envelope format is independently reviewed.
+- [x] Add initial Python structural envelope/parser, serializer, and transport tests using project-authored fixtures (ADR-012).
+- [ ] Obtain independent format review and browser/cross-language parity before treating the envelope as frozen.
 - [ ] Add cross-language interoperability tests.
 - [ ] Add file handling and resource-limit tests.
 
