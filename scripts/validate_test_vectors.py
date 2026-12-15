@@ -24,6 +24,9 @@ HEX_FIELDS = {
     "tag_hex",
     "envelope_hex",
     "raw_input_hex",
+    "password_utf8_hex",
+    "salt_hex",
+    "derived_key_hex",
 }
 
 
