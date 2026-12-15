@@ -71,9 +71,9 @@ The fixed header through the AEAD-output length is 19 bytes. The salt and nonce 
 | ID | Meaning | Status |
 |---:|---|---|
 | 0x00 | No password KDF; random-key mode only | Defined |
-| 0x01 | Argon2id profile | Reserved; unavailable until ADR-003 selects exact parameters and both implementations are reviewed |
+| 0x01 | Argon2id profile defined by ADR-013 | Defined; implementation unavailable until both implementations and dependencies are reviewed |
 
-The KDF profile identifier names a complete fixed profile, not caller-selected resource parameters. Version 1 does not carry arbitrary Argon2 memory, pass, or lane values. A parser must reject unknown or unavailable profile IDs before attempting key derivation.
+The KDF profile identifier names a complete fixed profile, not caller-selected resource parameters. Version 1 does not carry arbitrary Argon2 memory, pass, or lane values. Profile 0x01 is specified by [ADR-013](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md), but password mode remains unavailable until its Python/browser implementations and dependencies are reviewed. A parser must reject unknown or unavailable profile IDs before attempting key derivation.
 
 ### 3.2 Mode-specific consistency rules
 
@@ -163,7 +163,7 @@ No implementation may infer that a message is encrypted with a custom CVX-1 prim
 ## 8. Decisions deliberately left open
 
 This ADR does not freeze:
-- Exact Argon2id parameters or a supported Argon2id implementation.
+- A reviewed and interoperable Argon2id implementation for profile 0x01; its parameters are now defined by ADR-013.
 - Maximum ciphertext, message, or file size.
 - Streaming or chunked file encryption.
 - Key export, backup, or recovery workflows.
@@ -184,7 +184,7 @@ Those topics require separate decisions and tests. Streaming encryption must use
 - Text transport has one canonical representation.
 
 **Trade-offs**
-- Password mode cannot be enabled until ADR-003 selects and validates an Argon2id profile.
+- Password mode cannot be enabled until the ADR-013 profile is implemented, benchmarked, tested across languages, and reviewed.
 - The single-operation format does not solve large-file streaming.
 - The one-encryption-per-key rule in ADR-004 may be restrictive but remains the initial application policy.
 - The 64-bit length field still requires conservative implementation-specific limits.
@@ -194,7 +194,8 @@ Those topics require separate decisions and tests. Streaming encryption must use
 
 - [ ] Review the byte layout independently.
 - [ ] Follow ADR-007 to define machine-readable vectors, independently verify expected bytes, and run Python/browser cross-language tests.
-- [ ] Select and validate the Argon2id profile in ADR-003 before enabling password-mode profile ID 0x01.
+- [x] Define the fixed Argon2id profile in ADR-013.
+- [ ] Validate both implementations and dependencies before enabling password-mode profile ID 0x01.
 - [ ] Confirm browser and Python AES-GCM APIs produce the same ciphertext-plus-tag representation.
 - [ ] Verify exact AAD bytes with independent test vectors.
 - [ ] Test empty plaintext, boundary lengths, malformed headers, truncation, and trailing data.
@@ -206,7 +207,7 @@ Those topics require separate decisions and tests. Streaming encryption must use
 
 ### Initial executable validation status
 
-ADR-012 now provides a Python structural parser/serializer for the random-key version 1 profile and canonical Base64url transport tests. The initial shared corpus checks a valid structure, exact AAD prefix, serialization bytes, malformed identifiers and lengths, truncation, trailing data, size limits, and non-canonical transport. The expanded Python CI suite passed in [run #48](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49473901756). This is not an independent review, does not implement AEAD decryption, and does not freeze the format. Password mode remains unavailable, and browser/cross-language validation remains outstanding.
+ADR-012 now provides a Python structural parser/serializer for the random-key version 1 profile and canonical Base64url transport tests. The initial shared corpus checks a valid structure, exact AAD prefix, serialization bytes, malformed identifiers and lengths, truncation, trailing data, size limits, and non-canonical transport. The expanded Python CI suite passed in [run #48](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49473901756). This is not an independent review, does not implement AEAD decryption, and does not freeze the format. Password mode remains unavailable pending ADR-013 implementation, dependency, benchmark, and cross-language validation; browser validation remains outstanding.
 
 ## 11. References
 
