@@ -13,6 +13,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Establish contribution and security guidance.
 - [x] Draft the initial threat model.
 - [x] Select Apache License 2.0.
+- [x] Publish ADR-001 recording the recommended cryptographic direction.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -24,14 +25,17 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish the initial SPN, Feistel, and permutation/sponge comparison.
 - [ ] Review established cryptographic design principles in depth.
 - [x] Publish the standards-based authenticated-encryption vs custom-primitive evaluation.
-- [ ] Select the practical research direction after reviewing platform and implementation constraints.
+- [x] Record established AEAD as the recommended practical direction; keep custom primitive research separate.
+- [ ] Select candidate AEAD algorithms and maintained libraries for browser and Python.
+- [ ] Evaluate password KDF options, browser support, dependency provenance, and resource bounds.
+- [ ] Define random-key lifecycle requirements.
 - [ ] Refine the intended security model against the threat model.
 - [ ] Study relevant known attacks and failure modes.
 - [ ] Document candidate design hypotheses only after comparative research.
 - [ ] Obtain feedback from people with cryptography expertise.
 - [ ] Record why a custom primitive is justified, or revise the scope if it is not.
 
-**Exit criteria:** A candidate research direction has explicit assumptions and a written rationale. No security claim is implied.
+**Exit criteria:** A practical cryptographic profile has explicit assumptions and a written rationale. No security claim is implied.
 
 ## Phase 3 — Candidate evaluation
 
@@ -52,8 +56,9 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 - [ ] Create package structure and development tooling.
 - [ ] Implement strict parsing and serialization tests.
+- [ ] Integrate a selected AEAD only after its algorithm profile and library are reviewed.
 - [ ] Implement KDF adapter only after its profile is specified.
-- [ ] Add candidate-core interface.
+- [ ] Add a separate experimental-core interface only if research justifies it.
 - [ ] Add test-vector tooling.
 - [ ] Add malformed-input and resource-limit tests.
 
@@ -65,6 +70,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 - [ ] Build a standalone local-first browser interface.
 - [ ] Implement strict format parsing.
+- [ ] Integrate the selected AEAD using supported, maintained browser-compatible cryptography.
 - [ ] Implement compatible byte handling and KDF profile.
 - [ ] Add clear unsupported-version and malformed-input errors.
 - [ ] Verify Python/browser agreement using independent test vectors.
