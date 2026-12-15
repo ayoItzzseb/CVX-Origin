@@ -151,9 +151,10 @@ The existing test vector is a project cross-check, not an official Argon2 test v
 - [x] Compare browser-capable Argon2id candidates.
 - [x] Inspect candidate package metadata, API shape, license declaration, and relevant implementation behavior.
 - [x] Select hash-wasm as the preferred candidate for a controlled prototype only.
-- [ ] Verify package registry artifact, exact version, integrity digest, and upstream correspondence.
-- [ ] Complete embedded-source and transitive dependency license/provenance review.
-- [ ] Add a browser package manifest and lockfile only after dependency admission.
+- [x] Record exact package version and integrity-bearing lockfile for isolated research use (ADR-017).
+- [ ] Independently download and recompute the registry tarball digest and verify upstream source correspondence.
+- [ ] Complete embedded-source per-component license and attribution review; upstream MIT notice warns embedded C components may carry other permissive licenses.
+- [x] Add an isolated research-harness manifest and lockfile, without admitting it to the application (ADR-017).
 - [x] Add isolated fixed-profile Worker adapter source (ADR-016); execution remains blocked pending dependency admission.
 - [ ] Add and run browser tests using shared KDF vectors; validation-only input tests are recorded in ADR-016.
 - [ ] Verify Python/browser output equality.
