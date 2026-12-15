@@ -56,7 +56,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Review and approve any browser Argon2id/WASM dependency before adding it.
 - [ ] Benchmark the fixed ADR-013 profile on supported browsers and Python runtimes.
 - [ ] Implement and independently test Python/browser Argon2id adapters before enabling password mode.
-- [ ] Benchmark and approve exact KDF parameters and input limits.
+- [x] Define the fixed research KDF parameters and password input limit in ADR-013.
+- [ ] Benchmark the fixed profile and confirm its suitability on supported devices; revise only through a new ADR if evidence requires it.
 - [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.
 - [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
 - [x] Record CSPRNG-generated random-key requirements and user-managed custody as the initial direction.
