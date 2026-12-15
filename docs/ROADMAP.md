@@ -20,6 +20,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-005 recording the version 1 binary envelope and canonical text transport proposal.
 - [x] Publish ADR-006 recording bounded single-shot file handling and deferring custom chunking/streaming.
 - [x] Publish ADR-007 recording layered cross-language testing and test-vector strategy.
+- [x] Publish ADR-008 recording dependency admission, integrity, vulnerability response, and build provenance policy.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -34,9 +35,12 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Record established AEAD as the recommended practical direction; keep custom primitive research separate.
 - [x] Compare AES-GCM and ChaCha20-Poly1305 for the browser/Python target.
 - [x] Record AES-256-GCM as the provisional first-prototype baseline.
+- [x] Record dependency admission and supply-chain requirements in ADR-008.
 - [ ] Select and review exact supported Python dependency and runtime versions.
 - [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
 - [ ] Select and review a browser Argon2id implementation; do not silently substitute PBKDF2.
+- [ ] Complete enhanced review of the Python cryptography package and all relevant transitive dependencies.
+- [ ] Review and approve any browser Argon2id/WASM dependency before adding it.
 - [ ] Benchmark and approve exact KDF parameters and input limits.
 - [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.
 - [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
@@ -106,6 +110,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Confirm no plaintext or password is transmitted to a server.
 - [ ] Add the browser primitive and envelope test suites defined by ADR-007.
 - [ ] Implement the same measured file-size limit and staged output behavior as the Python prototype.
+- [ ] Bundle browser dependencies locally and verify offline operation; do not load runtime code from CDNs.
 
 **Exit criteria:** Both implementations agree on all published test vectors and reject invalid cases consistently.
 
@@ -117,6 +122,7 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Commission independent cryptographic analysis.
 - [ ] Review implementation quality and side-channel exposure.
 - [ ] Publish findings and limitations.
+- [ ] Generate a release SBOM and evaluate artifact signing and verifiable build provenance.
 - [ ] Resolve or explicitly document discovered weaknesses.
 - [ ] Repeat review after substantive design changes.
 
