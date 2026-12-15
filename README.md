@@ -54,13 +54,13 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Standards vs custom cryptography evaluation | Draft 0.1.0 |
 | Cryptographic direction ADR-001 | Accepted as a research-direction recommendation |
 | AEAD/API baseline ADR-002 | Accepted provisionally for prototype planning |
-| Password KDF/key-management ADR-003 | Accepted research direction; exact profile and implementation remain open |
+| Password KDF/key-management ADR-003 | Accepted; fixed Argon2id profile defined by ADR-013; implementation remains blocked |
 | Nonce lifecycle ADR-004 | Accepted conservative prototype direction; implementation remains open |
 | Message envelope ADR-005 | Accepted draft binary and text envelope direction; validation remains open |
 | File handling ADR-006 | Accepted research direction; bounded single-shot prototype first, streaming deferred |
 | Cross-language test strategy ADR-007 | Accepted strategy; initial Python primitive and envelope tests run in CI; browser parity pending |
 | Test-vector schema and validation ADR-010 | Accepted; schema and initial AES-GCM fixtures published |
-| Automated test infrastructure ADR-011 | Python validator and primitive tests added; GitHub Actions passing |
+| Automated test infrastructure ADR-011 | Python validator, primitive, envelope and transport tests added; GitHub Actions passing |
 | Dependency and supply-chain policy ADR-008 | Accepted policy; dependency inventory, automation, and release controls pending |
 | Implementation architecture ADR-009 | Accepted architecture direction; code layout, toolchains, and implementation pending |
 | CVX-1 specification | Draft 0.1.0 |
@@ -74,6 +74,7 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Python vector validation | Added; schema, provenance, hex, and unique-ID checks |
 | Automated CI | Python primitive, envelope, and transport tests run in GitHub Actions; see [workflow](https://github.com/ayoItzzseb/CVX-Origin/actions/workflows/crypto-tests.yml) |
 | CVX envelope parser/serializer vectors | Initial Python structural and transport suite added; independent review and browser parity pending |
+| Argon2id KDF profile ADR-013 | Fixed RFC 9106 memory-constrained research profile defined; implementation and password-mode activation blocked |
 | Independent cryptanalysis | Not started |
 | Production security approval | Not granted |
 
@@ -92,11 +93,11 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 
 The current direction recommends established authenticated encryption for the practical encryption path, while keeping custom-primitive work in a separate educational research track.
 
-ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 records Argon2id as the preferred password-KDF candidate, subject to a reviewed browser implementation and parameter benchmarking; PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. Exact KDF parameters, browser dependency, key backup/transfer workflow, large-file streaming, and envelope encoding remain open. ADR-004 records a conservative prototype direction: fresh 96-bit CSPRNG nonces and one encryption operation per generated key, with a fresh key for every encrypted object.
+ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototype baseline, using the browser Web Crypto API and Python's cryptography package. The proposed profile uses a 256-bit key, 96-bit nonce, 128-bit authentication tag, and authenticated envelope metadata. ADR-003 records Argon2id as the preferred password-KDF candidate, subject to a reviewed browser implementation and parameter benchmarking; PBKDF2 is not an automatic fallback. Random-key mode is planned around a CSPRNG-generated 32-byte key with user-managed custody. The fixed Argon2id research profile is defined in ADR-013 (64 MiB, 3 passes, 4 lanes, 16-byte salt, 32-byte output). Browser dependency admission, Python/browser implementation, benchmarking, and KDF vectors remain pending; password mode is not enabled. Key backup/transfer workflow, large-file streaming, and envelope validation also remain open. ADR-004 records a conservative prototype direction: fresh 96-bit CSPRNG nonces and one encryption operation per generated key, with a fresh key for every encrypted object.
 
 ADR-006 records the initial file-handling direction: bounded single-shot AES-256-GCM file operations only, with the maximum size set after browser/Python memory testing. CVX will not invent its own chunked AES-GCM format. A future streaming mode requires a separately reviewed Streaming AEAD construction and compatible, maintained implementations. Decryption output must be staged and published only after the complete operation succeeds. These are research decisions, not production security approval.
 
-See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md), [ADR-007: Cross-Language Compatibility and Test Vector Strategy](docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md), [ADR-008: Cryptographic Dependency and Supply-Chain Policy](docs/ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md), [ADR-009: Implementation Architecture and Repository Structure](docs/ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md),  [ADR-010: Test Vector Schema and Validation Framework](docs/ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md), [ADR-011: Automated Test Infrastructure](docs/ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md), and [ADR-012: Strict Envelope Parser and Serialization Tests](docs/ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md) for the recorded decisions.
+See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md), [ADR-007: Cross-Language Compatibility and Test Vector Strategy](docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md), [ADR-008: Cryptographic Dependency and Supply-Chain Policy](docs/ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md), [ADR-009: Implementation Architecture and Repository Structure](docs/ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md),  [ADR-010: Test Vector Schema and Validation Framework](docs/ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md), [ADR-011: Automated Test Infrastructure](docs/ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md), and [ADR-012: Strict Envelope Parser and Serialization Tests](docs/ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md), and [ADR-013: Argon2id Password KDF Profile](docs/ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md) for the recorded decisions.
 
 The proposed system separates independently testable components:
 
@@ -232,6 +233,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [ADR-010: Test Vector Schema and Validation Framework](docs/ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md)
 - [ADR-011: Automated Test Infrastructure](docs/ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md)
 - [ADR-012: Strict Envelope Parser and Serialization Tests](docs/ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md)
+- [ADR-013: Argon2id Password KDF Profile](docs/ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md)
 - [Shared test-vector corpus](test-vectors/README.md)
 - [Automated test workflow](.github/workflows/crypto-tests.yml)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
