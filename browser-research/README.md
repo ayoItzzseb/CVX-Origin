@@ -7,8 +7,10 @@ This directory contains an isolated browser-side Argon2id adapter prototype for 
 - Strict UTF-8 password conversion and input validation: implemented.
 - Dedicated one-shot module Worker wrapper: implemented.
 - Fixed ADR-013 Argon2id parameters in the Worker: implemented.
-- Dependency admission for hash-wasm: **not complete**.
-- Browser KAT execution and Python/browser parity: **not yet run**.
+- hash-wasm 4.13.0 is pinned with SHA-512 integrity in this isolated development/test harness only.
+- Shared Argon2id vector is tested through hash-wasm in Node.js.
+- Actual browser Worker execution and Python/browser Worker parity: **not yet run**.
+- Application runtime dependency approval: **not granted**.
 - Password-mode encryption: **disabled**.
 
 The Worker imports `hash-wasm` as a package dependency. The package is deliberately not installed or declared here yet because the exact npm registry integrity value, published artifact correspondence, and complete embedded-source licensing/provenance review have not been independently recorded. Do not replace this import with a CDN URL or a floating package version.
@@ -26,15 +28,16 @@ The Worker imports `hash-wasm` as a package dependency. The package is deliberat
 
 The wrapper rejects unpaired UTF-16 surrogates before TextEncoder can replace them. The Worker accepts transferred byte buffers only and applies fixed parameters.
 
-## Run the validation-only tests
+## Run the research tests
 
-With Node.js available:
+With Node.js 22 or later available:
 
 ```sh
-node --test browser-research/argon2id.test.mjs
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
 ```
 
-These tests cover password encoding and validation only. They do not execute Argon2id because the dependency is not admitted yet.
+The tests cover strict input validation and execute the shared ADR-013 known-answer vector through hash-wasm. They do not yet execute the actual browser Worker. The lockfile pins the package tarball integrity; the dependency remains isolated from the CVX application.
 
 ## Security limitations
 
@@ -45,3 +48,6 @@ These tests cover password encoding and validation only. They do not execute Arg
 - The module-local busy guard is not a cross-tab, cross-worker, or system-wide resource limit.
 - No derived key is persisted or logged.
 - Do not use this prototype to protect sensitive information.
+
+
+See [ADR-017](../docs/ADR-017-LOCKED-JAVASCRIPT-ARGON2ID-COMPATIBILITY-HARNESS.md) for the package pin, lockfile integrity, source inspection, and remaining supply-chain limitations.
