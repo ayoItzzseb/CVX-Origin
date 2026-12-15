@@ -52,11 +52,13 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Standards vs custom cryptography evaluation | Draft 0.1.0 |
 | Cryptographic direction ADR-001 | Accepted as a research-direction recommendation |
 | AEAD/API baseline ADR-002 | Accepted provisionally for prototype planning |
-| Password KDF/key-management ADR-003 | Accepted research direction; exact profile and implementation remain open |\n| Nonce lifecycle ADR-004 | Accepted conservative prototype direction; implementation remains open |
+| Password KDF/key-management ADR-003 | Accepted research direction; exact profile and implementation remain open |
+| Nonce lifecycle ADR-004 | Accepted conservative prototype direction; implementation remains open |
+| Message envelope ADR-005 | Accepted draft binary and text envelope direction; validation remains open |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
-| Practical AEAD algorithm and library | Not selected |
+| Practical AEAD algorithm and library | AES-256-GCM provisionally selected; implementation review pending |
 | Python implementation | Not started |
 | Browser implementation | Not started |
 | Cross-language test vectors | Not started |
@@ -95,21 +97,9 @@ See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md) 
 
 ## Message format concept
 
-The project intends to support a recognizable text wrapper that can be copied between applications:
+The proposed version 1 text form is `cvx1:` followed by unpadded Base64url encoding of the binary envelope. The binary layout, identifiers, lengths, and authenticated metadata are documented in [ADR-005](docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md) and [the format proposal](docs/FORMAT.md).
 
-    -----BEGIN CIPHERVAULT CVX-----
-
-    Version: 1
-    Algorithm: CVX-1
-    Encoding: Base64
-
-    <BASE64_PAYLOAD>
-
-    -----END CIPHERVAULT CVX-----
-
-This is an illustrative envelope only. It is not yet a finalized interoperable format. See [the format proposal](docs/FORMAT.md) before implementing a parser.
-
-Base64 is a transport encoding, not encryption.
+Base64url is a transport encoding, not encryption.
 
 ## Planned implementations
 
@@ -158,7 +148,9 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
     ├── docs/
     │   ├── ADR-001-CRYPTOGRAPHIC-DIRECTION.md
     │   ├── ADR-002-AEAD-IMPLEMENTATION-BASELINE.md
-    │   ├── ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md\n    │   ├── ADR-004-NONCE-LIFECYCLE.md
+    │   ├── ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md
+    │   ├── ADR-004-NONCE-LIFECYCLE.md
+    │   ├── ADR-005-MESSAGE-ENVELOPE-FORMAT.md
     │   ├── CVX-1-SPEC.md
     │   ├── FORMAT.md
     │   ├── ROADMAP.md
@@ -198,7 +190,9 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 
 - [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md)
 - [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md)
-- [ADR-003: Password Derivation and Key Management](docs/ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md)\n- [ADR-004: Nonce Lifecycle and Per-Key Usage](docs/ADR-004-NONCE-LIFECYCLE.md)
+- [ADR-003: Password Derivation and Key Management](docs/ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md)
+- [ADR-004: Nonce Lifecycle and Per-Key Usage](docs/ADR-004-NONCE-LIFECYCLE.md)
+- [ADR-005: CVX Message Envelope Format](docs/ADR-005-MESSAGE-ENVELOPE-FORMAT.md)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
 - [Message format proposal](docs/FORMAT.md)
 - [Development roadmap](docs/ROADMAP.md)
