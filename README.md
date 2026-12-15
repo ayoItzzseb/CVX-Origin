@@ -58,22 +58,22 @@ A new name, complex-looking transformations, successful self-tests, or an abilit
 | Nonce lifecycle ADR-004 | Accepted conservative prototype direction; implementation remains open |
 | Message envelope ADR-005 | Accepted draft binary and text envelope direction; validation remains open |
 | File handling ADR-006 | Accepted research direction; bounded single-shot prototype first, streaming deferred |
-| Cross-language test strategy ADR-007 | Accepted test strategy; initial primitive corpus added; runners and CI pending |
+| Cross-language test strategy ADR-007 | Accepted strategy; initial Python primitive and envelope tests run in CI; browser parity pending |
 | Test-vector schema and validation ADR-010 | Accepted; schema and initial AES-GCM fixtures published |
-| Automated test infrastructure ADR-011 | Python validator and primitive tests added; first GitHub Actions run passed |
+| Automated test infrastructure ADR-011 | Python validator and primitive tests added; GitHub Actions passing |
 | Dependency and supply-chain policy ADR-008 | Accepted policy; dependency inventory, automation, and release controls pending |
 | Implementation architecture ADR-009 | Accepted architecture direction; code layout, toolchains, and implementation pending |
 | CVX-1 specification | Draft 0.1.0 |
 | Binary message format | Proposed, not frozen |
 | Original cipher construction | Not designed or selected |
 | Practical AEAD algorithm and library | AES-256-GCM provisionally selected; implementation review pending |
-| Python implementation | Not started |
+| Python implementation | Partial format codec only; encryption application not started |
 | Browser implementation | Not started |
 | Shared test-vector schema | Added (Draft 2020-12) |
 | AES-GCM primitive fixtures | Initial valid and invalid AES-256-GCM cases added |
 | Python vector validation | Added; schema, provenance, hex, and unique-ID checks |
-| Automated CI | First run passed: [GitHub Actions run #7](https://github.com/ayoItzzseb/CVX-Origin/actions/runs/49472579442) |
-| CVX envelope/cross-language vectors | Pending implementation and format validation |
+| Automated CI | Python primitive, envelope, and transport tests run in GitHub Actions; see [workflow](https://github.com/ayoItzzseb/CVX-Origin/actions/workflows/crypto-tests.yml) |
+| CVX envelope parser/serializer vectors | Initial Python structural and transport suite added; independent review and browser parity pending |
 | Independent cryptanalysis | Not started |
 | Production security approval | Not granted |
 
@@ -96,7 +96,7 @@ ADR-002 provisionally recommends AES-256-GCM as the first browser/Python prototy
 
 ADR-006 records the initial file-handling direction: bounded single-shot AES-256-GCM file operations only, with the maximum size set after browser/Python memory testing. CVX will not invent its own chunked AES-GCM format. A future streaming mode requires a separately reviewed Streaming AEAD construction and compatible, maintained implementations. Decryption output must be staged and published only after the complete operation succeeds. These are research decisions, not production security approval.
 
-See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md), [ADR-007: Cross-Language Compatibility and Test Vector Strategy](docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md), [ADR-008: Cryptographic Dependency and Supply-Chain Policy](docs/ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md), [ADR-009: Implementation Architecture and Repository Structure](docs/ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md),  [ADR-010: Test Vector Schema and Validation Framework](docs/ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md), and [ADR-011: Automated Test Infrastructure](docs/ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md) for the recorded decisions.
+See [ADR-001: Cryptographic Direction](docs/ADR-001-CRYPTOGRAPHIC-DIRECTION.md), [ADR-002: Practical AEAD and Implementation Baseline](docs/ADR-002-AEAD-IMPLEMENTATION-BASELINE.md), [ADR-006: File Handling and Streaming Design](docs/ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md), [ADR-007: Cross-Language Compatibility and Test Vector Strategy](docs/ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md), [ADR-008: Cryptographic Dependency and Supply-Chain Policy](docs/ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md), [ADR-009: Implementation Architecture and Repository Structure](docs/ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md),  [ADR-010: Test Vector Schema and Validation Framework](docs/ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md), [ADR-011: Automated Test Infrastructure](docs/ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md), and [ADR-012: Strict Envelope Parser and Serialization Tests](docs/ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md) for the recorded decisions.
 
 The proposed system separates independently testable components:
 
@@ -179,7 +179,8 @@ The roadmap is research-gated. Later phases depend on evidence from earlier phas
     ├── browser/                # Planned browser application and tests
     ├── .github/workflows/       # Automated validation and test workflows
     ├── scripts/                 # Shared corpus validation tools
-    ├── tests/                   # Python primitive-vector tests
+    ├── python/src/cvx_origin/  # Initial strict envelope and transport codec
+    ├── tests/                   # Python primitive and envelope-vector tests
     ├── requirements-dev.txt     # Pinned direct test dependencies
     ├── test-vectors/
     │   ├── schema/
@@ -230,6 +231,7 @@ See [SECURITY.md](docs/SECURITY.md) for the project's security policy and report
 - [ADR-009: Implementation Architecture and Repository Structure](docs/ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md)
 - [ADR-010: Test Vector Schema and Validation Framework](docs/ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md)
 - [ADR-011: Automated Test Infrastructure](docs/ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md)
+- [ADR-012: Strict Envelope Parser and Serialization Tests](docs/ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md)
 - [Shared test-vector corpus](test-vectors/README.md)
 - [Automated test workflow](.github/workflows/crypto-tests.yml)
 - [CVX-1 technical specification](docs/CVX-1-SPEC.md)
