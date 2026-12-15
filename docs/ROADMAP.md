@@ -25,6 +25,10 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Publish ADR-010 defining the shared test-vector schema, provenance requirements, and validation strategy.
 - [x] Create the shared test-vector directory structure and JSON Schema Draft 2020-12 record schema.
 - [x] Import one valid and one invalid AES-256-GCM primitive fixture from an immutable Project Wycheproof revision.
+- [x] Publish ADR-011 for automated test infrastructure.
+- [x] Add a strict JSON Schema and shared corpus validator.
+- [x] Add Python tests for valid and invalid AES-256-GCM fixtures.
+- [x] Add GitHub Actions CI with read-only permissions and full-SHA action pins.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -61,7 +65,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Evaluate and import applicable NIST CAVP GCM vectors with provenance tracking.
 - [ ] Expand upstream AES-GCM coverage and independently verify imported primitive vectors.
 - [ ] Create independently verified CVX envelope known-answer and parser-negative vectors.
-- [ ] Implement Python/browser test-vector schema and corpus validation runners.
+- [x] Implement the initial Python test-vector schema and corpus validation runner.
+- [ ] Implement the browser test-vector schema and corpus validation runner when the browser implementation exists.
 - [ ] Implement Python/browser cross-decryption, parser-negative, and canonical Base64url tests.
 - [ ] Independently review the envelope and validate it with cross-language test vectors.
 - [ ] Define maximum encoded and decoded sizes before implementation.
@@ -100,9 +105,9 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Integrate AES-256-GCM through the selected maintained high-level library after dependency review.
 - [ ] Implement KDF adapter only after its profile is specified.
 - [ ] Add a separate experimental-core interface only if research justifies it.
-- [ ] Add test-vector tooling.
+- [x] Add initial Python test-vector tooling and automated primitive-vector checks.
 - [ ] Add malformed-input and resource-limit tests.
-- [ ] Add the Python primitive and envelope test suites defined by ADR-007.
+- [ ] Add the Python envelope test suites defined by ADR-007.
 - [ ] Implement bounded single-shot file I/O with raw-byte preservation and staged decryption output after limits are measured.
 
 **Exit criteria:** Reproducible, reviewable research harness. It is not a production cipher.
