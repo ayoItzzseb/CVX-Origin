@@ -22,7 +22,7 @@ This ADR records the first isolated browser adapter and Worker source. It does n
 - `browser-research/argon2id.test.mjs`: Node built-in tests for password encoding and input boundaries.
 - `browser-research/README.md`: scope, status, test instructions, and limitations.
 
-The Worker imports `hash-wasm`, but no package manifest, package lock, dependency installation, or runtime bundle has been added. This is deliberate: the registry integrity value and full provenance/license admission record are not yet established.
+ADR-017 adds hash-wasm 4.13.0 to an isolated development/test harness with a committed integrity-bearing lockfile. It is not an application runtime dependency. The Worker still requires a browser bundling/serving path to resolve its bare package import; real browser execution remains pending.
 
 ## 3. Fixed profile
 
@@ -57,7 +57,7 @@ A Worker is not a security boundary against malicious same-origin script executi
 
 ## 5. Dependency admission status
 
-The npm package page reports hash-wasm 4.13.0, an MIT license, and zero runtime dependencies. The release notes describe a recent rebuild of embedded WebAssembly modules and build-tool updates. These facts are useful metadata, not sufficient package provenance or a security audit.
+The npm package page reports hash-wasm 4.13.0, an MIT license, and zero runtime dependencies. ADR-017 records the exact tarball URL and SHA-512 lockfile integrity, corroborated across several public lockfiles. The upstream MIT license warns that embedded C implementations may carry other permissive licenses. Full per-component attribution review and independent tarball digest recomputation remain open.
 
 Before installing or approving the package, CVX must still record:
 - The exact registry tarball URL and integrity digest from npm registry metadata.
@@ -110,7 +110,7 @@ These tests do not invoke Argon2id. The shared vector in `test-vectors/kdf/argon
 - [x] Add dedicated Worker source with fixed ADR-013 parameters.
 - [x] Add validation-only tests for strict UTF-8 and input limits.
 - [ ] Complete hash-wasm registry integrity, source correspondence, and licensing review.
-- [ ] Add an exact dependency pin and integrity-bearing lockfile after admission.
+- [x] Add exact development-only dependency pin and integrity-bearing lockfile to the isolated harness (ADR-017).
 - [ ] Run browser tests against the shared Argon2id vector.
 - [ ] Verify Python/browser derived-key equality.
 - [ ] Test Worker cancellation, concurrency, memory use, and supported browsers.
