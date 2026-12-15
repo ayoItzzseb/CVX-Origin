@@ -59,7 +59,7 @@ def validate_hex_fields(record: dict[str, Any], path: Path) -> list[str]:
                 or re.fullmatch(r"(?:[0-9a-f]{2})*", value) is None
             ):
                 errors.append(f"{path.relative_to(ROOT)}: {section_name}.{field} is not lowercase even-length hex")
-    if record.get("expected", {}).get("outcome") in {"reject", "authentication_failure"}:
+    if isinstance(expected, dict) and expected.get("outcome") in {"reject", "authentication_failure"}:
         if "plaintext_hex" in expected:
             errors.append(f"{path.relative_to(ROOT)}: negative outcome must not contain expected plaintext")
     return errors
@@ -103,7 +103,7 @@ def main() -> int:
             continue
 
         record_errors: list[str] = []
-        for error in sorted(validator.iter_errors(record), key=lambda item: list(item.path)):
+        for error in sorted(validator.iter_errors(record), key=lambda item: str(list(item.path))):
             location = ".".join(str(part) for part in error.path) or "<root>"
             record_errors.append(f"{path.relative_to(ROOT)}:{location}: {error.message}")
 
