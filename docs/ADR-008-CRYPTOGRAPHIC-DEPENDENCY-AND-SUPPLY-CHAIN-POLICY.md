@@ -54,7 +54,7 @@ No dependency is approved merely because it implements a recognized algorithm. T
 The current provisional practical direction remains:
 - Browser AES-GCM through the standardized Web Crypto API where supported.
 - Python AES-GCM through the maintained high-level API in the Python cryptography package.
-- Argon2id remains a preferred KDF candidate, not an approved dependency. The browser implementation, exact profile, provenance, and review remain open under ADR-003.
+- Argon2id remains the preferred KDF direction with a fixed research profile in ADR-013. hash-wasm is a browser prototype candidate only (ADR-015/016), not an approved dependency. Registry integrity, published artifact provenance, embedded-source licensing, and independent review remain open.
 
 Do not add an Argon2id package, WebAssembly module, native extension, or substitute KDF until ADR-003 is resolved and the candidate passes this review.
 
