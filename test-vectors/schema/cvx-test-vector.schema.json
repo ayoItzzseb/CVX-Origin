@@ -177,6 +177,9 @@
         },
         "notes": {
           "type": "string"
+        },
+        "aad_hex": {
+          "$ref": "#/$defs/hex"
         }
       },
       "allOf": [
