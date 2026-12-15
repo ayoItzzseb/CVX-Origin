@@ -38,8 +38,6 @@ Nothing in this draft should be treated as a final normative cryptographic stand
 
 ## 4. System components
 
-The proposed system has the following logical boundaries:
-
 | Component | Responsibility | Status |
 |---|---|---|
 | Password input | Define password bytes and limits | Unresolved |
@@ -48,6 +46,7 @@ The proposed system has the following logical boundaries:
 | Practical encryption | Established AEAD integration | Recommended direction; algorithm/library not selected |
 | Experimental core | Original encryption construction | Research-only; not designed |
 | Serialization | Canonical message encoding | Draft in FORMAT.md |
+| File handling | Bounded raw-byte I/O and safe output publication | Direction recorded in ADR-006; implementation limits unresolved |
 | Python implementation | Reference implementation | Not started |
 | Browser implementation | Interoperable local implementation | Not started |
 
@@ -59,9 +58,9 @@ See [ADR-002: Practical AEAD and Implementation Baseline](ADR-002-AEAD-IMPLEMENT
 
 See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-KEY-MANAGEMENT.md) for the preferred Argon2id direction, browser dependency requirements, password-byte handling, salt requirements, and user-managed random-key custody.
 
-See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range.
+See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking.
 
-These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, streaming design, or production security status.
+These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, file-size limits, streaming design, or production security status.
 
 ## 6. Research foundation
 
@@ -171,10 +170,16 @@ Python and JavaScript implementations must agree on:
 
 The project will publish test vectors for both valid and invalid inputs. Test vectors must be independently checked, not copied from a single implementation without verification.
 
-## 15. Performance and resource limits
+## 15. Performance, file handling, and resource limits
+
+See [ADR-006](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for the file-handling decision.
+
+The initial file prototype is restricted to bounded, single-shot AEAD operations. Files must be processed as raw bytes without text conversion. The maximum file size must be selected after measuring peak memory and processing time in supported browser and Python environments; no numeric maximum is approved yet. Implementations must reject files above their configured limit before unbounded allocation or expensive cryptographic work.
+
+Decryption output must not be published unless authentication succeeds. A future streaming design must stage output and publish it only after successful end-of-stream/finalization, so truncation or later failure cannot leave a completed-looking partial plaintext file. CVX will not invent its own chunked AES-GCM construction. A future streaming mode requires a reviewed Streaming AEAD construction, maintained compatible implementations, and a separate decision.
 
 The final specification must define safe bounds for:
-- Input message size.
+- Input message and file size.
 - Password size.
 - KDF memory and iteration parameters.
 - Encoded message size.
@@ -194,8 +199,9 @@ The following are intentionally unresolved:
 5. What reviewed random-key export, backup, and transfer workflow should be provided?
 6. Is a custom primitive justified, or should originality be limited to a higher-level protocol or format?
 7. What nonce requirements follow from the selected construction?
-8. What maximum message sizes and streaming approach are appropriate?
-9. What independent expertise is required before a release decision?
+8. What measured maximum file/message sizes are appropriate?
+9. If larger files are required, which reviewed Streaming AEAD implementation can be supported in both target environments?
+10. What independent expertise is required before a release decision?
 
 ## 17. Versioning
 
@@ -210,6 +216,7 @@ The project should consult current primary specifications and expert guidance, i
 - RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF).
 - NIST SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC.
 - NIST SP 800-57: Recommendation for Key Management.
+- Google Tink documentation on Streaming AEAD, as a research reference for future large-file support.
 - The Cryptographic Engineering and academic cryptanalysis literature relevant to any future candidate.
 
 References are starting points for research, not endorsements of CVX-1.
