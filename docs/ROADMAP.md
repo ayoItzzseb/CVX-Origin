@@ -15,7 +15,9 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Select Apache License 2.0.
 - [x] Publish ADR-001 recording the recommended cryptographic direction.
 - [x] Publish ADR-002 recording the provisional AEAD/API prototype baseline.
-- [x] Publish ADR-003 recording the preferred password-KDF direction and random-key custody requirements.\n- [x] Publish ADR-004 recording the conservative nonce-generation and per-key usage direction.
+- [x] Publish ADR-003 recording the preferred password-KDF direction and random-key custody requirements.
+- [x] Publish ADR-004 recording the conservative nonce-generation and per-key usage direction.
+- [x] Publish ADR-005 recording the version 1 binary envelope and canonical text transport proposal.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -34,12 +36,16 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Evaluate password KDF options, browser support, dependency provenance, and resource-bound requirements at the decision level.
 - [ ] Select and review a browser Argon2id implementation; do not silently substitute PBKDF2.
 - [ ] Benchmark and approve exact KDF parameters and input limits.
-- [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.\n- [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
+- [x] Record a conservative nonce-generation and one-encryption-per-key prototype direction in ADR-004.
+- [ ] Recheck current GCM guidance and approve exact per-key usage limits before implementation freeze.
 - [x] Record CSPRNG-generated random-key requirements and user-managed custody as the initial direction.
 - [ ] Design and review random-key export, backup, and transfer workflows; recovery is not promised.
 - [ ] Decide whether large-file streaming is required and evaluate reviewed approaches.
-- [ ] Specify canonical envelope serialization and authenticated metadata.
-- [x] Record fresh-key-per-object direction for the initial random-key prototype.\n- [ ] Define and test the complete random-key lifecycle and user-facing custody workflow.
+- [x] Record a draft canonical binary envelope and exact AAD byte range in ADR-005.
+- [ ] Independently review the envelope and validate it with cross-language test vectors.
+- [ ] Define maximum encoded and decoded sizes before implementation.
+- [x] Record fresh-key-per-object direction for the initial random-key prototype.
+- [ ] Define and test the complete random-key lifecycle and user-facing custody workflow.
 - [ ] Refine the intended security model against the threat model.
 - [ ] Study relevant known attacks and failure modes.
 - [ ] Document candidate design hypotheses only after comparative research.
