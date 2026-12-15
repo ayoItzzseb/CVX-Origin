@@ -64,7 +64,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [ ] Implement and independently test Python/browser Argon2id adapters before enabling password mode; browser adapter source exists as an isolated, unexecuted prototype.
 - [x] Add an isolated dedicated browser Worker adapter prototype and validation-only tests (ADR-016).
 - [x] Execute the shared KDF vector using hash-wasm in the isolated JavaScript test harness.
-- [ ] Execute the actual browser Worker against the shared KDF vector after bundling/serving is established.
+- [x] Add a local static-serving and headless Chromium test for the actual module Worker and shared KDF vector.
+- [ ] Confirm the Chromium Worker test passes in GitHub Actions and review supported-browser coverage.
 - [ ] Test Worker cancellation, concurrency, and memory behavior in supported browsers.
 - [x] Define the fixed research KDF parameters and password input limit in ADR-013.
 - [ ] Benchmark the fixed profile and confirm its suitability on supported devices; revise only through a new ADR if evidence requires it.
