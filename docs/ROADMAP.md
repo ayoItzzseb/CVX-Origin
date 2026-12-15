@@ -1,0 +1,119 @@
+# CVX: Origin Roadmap
+
+This roadmap is deliberately evidence-driven. Completing an implementation milestone does not automatically justify moving to a security or release milestone.
+
+## Phase 1 — Foundation
+
+**Status: In progress**
+
+- [x] Create the public repository.
+- [x] Publish project overview and research status.
+- [x] Draft CVX-1 specification.
+- [x] Draft message format proposal.
+- [x] Establish contribution and security guidance.
+- [ ] Define a formal threat model.
+- [ ] Select a project license.
+
+**Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
+
+## Phase 2 — Cryptographic research
+
+**Status: Planned**
+
+- [ ] Review established cryptographic design principles.
+- [ ] Define the intended security model.
+- [ ] Study relevant known attacks and failure modes.
+- [ ] Document candidate design hypotheses.
+- [ ] Obtain feedback from people with cryptography expertise.
+- [ ] Record why a custom primitive is justified, or revise the scope if it is not.
+
+**Exit criteria:** A candidate research direction has explicit assumptions and a written rationale. No security claim is implied.
+
+## Phase 3 — Candidate evaluation
+
+**Status: Planned**
+
+- [ ] Compare candidate directions against the threat model.
+- [ ] Identify likely attack surfaces.
+- [ ] Define what evidence would falsify each candidate.
+- [ ] Document performance and implementation constraints.
+- [ ] Decide whether to continue with a custom primitive or use established primitives in a novel, clearly specified protocol.
+
+**Exit criteria:** A candidate is selected for non-production experimentation with limitations documented.
+
+## Phase 4 — Python research harness
+
+**Status: Planned**
+
+- [ ] Create package structure and development tooling.
+- [ ] Implement strict parsing and serialization tests.
+- [ ] Implement KDF adapter only after its profile is specified.
+- [ ] Add candidate-core interface.
+- [ ] Add test-vector tooling.
+- [ ] Add malformed-input and resource-limit tests.
+
+**Exit criteria:** Reproducible, reviewable research harness. It is not a production cipher.
+
+## Phase 5 — Browser research implementation
+
+**Status: Planned**
+
+- [ ] Build a standalone local-first browser interface.
+- [ ] Implement strict format parsing.
+- [ ] Implement compatible byte handling and KDF profile.
+- [ ] Add clear unsupported-version and malformed-input errors.
+- [ ] Verify Python/browser agreement using independent test vectors.
+- [ ] Confirm no plaintext or password is transmitted to a server.
+
+**Exit criteria:** Both implementations agree on all published test vectors and reject invalid cases consistently.
+
+## Phase 6 — Security review
+
+**Status: Planned**
+
+- [ ] Write a complete security argument and threat model.
+- [ ] Commission independent cryptographic analysis.
+- [ ] Review implementation quality and side-channel exposure.
+- [ ] Publish findings and limitations.
+- [ ] Resolve or explicitly document discovered weaknesses.
+- [ ] Repeat review after substantive design changes.
+
+**Exit criteria:** Independent reviewers provide evidence sufficient to make an informed release decision. A review is not a guarantee of security.
+
+## Phase 7 — CipherVault integration
+
+**Status: Planned**
+
+- [ ] Keep experimental functionality visibly separated.
+- [ ] Add an explicit experimental warning.
+- [ ] Add CVX export/import only when the format is stable enough for testing.
+- [ ] Publish a standalone browser tool.
+- [ ] Retain established encryption for real confidentiality needs.
+
+**Exit criteria:** Users can exchange test messages across implementations without confusing experimental research with production security.
+
+## Phase 8 — Release decision
+
+**Status: Not scheduled**
+
+A stable release is optional, not guaranteed. It requires:
+- A frozen and unambiguous specification.
+- A defensible security model and analysis.
+- Independent cryptographic review.
+- Complete cross-language test vectors.
+- Robust parser and implementation testing.
+- Clear documentation and migration policy.
+- A documented decision about remaining risks.
+
+## Version milestones
+
+| Version | Intended milestone |
+|---|---|
+| 0.1.x | Research foundation and draft specification |
+| 0.2.x | Candidate design research |
+| 0.3.x | Non-production Python prototype |
+| 0.4.x | Browser compatibility and test vectors |
+| 0.5.x | Independent review and remediation |
+| 1.0.0 | Considered only if release criteria are met |
+
+Dates are intentionally omitted until the scope and research workload are better understood.
