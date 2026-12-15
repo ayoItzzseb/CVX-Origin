@@ -277,3 +277,6 @@ The isolated browser KDF prototype is in [browser-research](browser-research/REA
 
 
 The isolated [browser research harness](browser-research/README.md) now pins hash-wasm 4.13.0 with an integrity-bearing npm lockfile and runs the shared ADR-013 Argon2id known-answer vector in JavaScript. This dependency is development-only and is not included in the CVX application. See [ADR-017](docs/ADR-017-LOCKED-JAVASCRIPT-ARGON2ID-COMPATIBILITY-HARNESS.md) and [third-party notices](browser-research/THIRD-PARTY-NOTICES.md). The JavaScript known-answer test does not yet execute the browser Worker.
+
+
+The browser research harness now includes a real headless Chromium module-Worker smoke test. CI serves the repository locally, loads the pinned hash-wasm ESM build inside the Worker, and checks the browser-derived key against the shared ADR-013 vector. This is still isolated research tooling, not password-mode activation.
