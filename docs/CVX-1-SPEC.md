@@ -40,7 +40,7 @@ Nothing in this draft should be treated as a final normative cryptographic stand
 
 | Component | Responsibility | Status |
 |---|---|---|
-| Password input | Define password bytes and limits | Unresolved |
+| Password input | Strict UTF-8 conversion, invalid-surrogate rejection, non-empty input, maximum 1,024 UTF-8 bytes | Defined in ADR-013; implementation tests pending |
 | Password KDF | Derive cryptographic key material | Fixed Argon2id research profile selected in ADR-013; implementation and activation pending |
 | Key separation | Derive independent subkeys where required | Candidate: HKDF-SHA-256 |
 | Practical encryption | Established AEAD integration | Recommended direction; algorithm/library not selected |
@@ -60,7 +60,7 @@ See [ADR-003: Password Derivation and Key Management](ADR-003-PASSWORD-KDF-AND-K
 
 See [ADR-004: Nonce Lifecycle and Per-Key Usage](ADR-004-NONCE-LIFECYCLE.md) for the fresh-nonce and per-object key direction. See [ADR-005: CVX Message Envelope Format](ADR-005-MESSAGE-ENVELOPE-FORMAT.md) for the version 1 binary envelope, identifiers, canonical text transport, and AAD byte range. See [ADR-006: File Handling and Streaming Design](ADR-006-FILE-HANDLING-AND-STREAMING-DESIGN.md) for bounded single-shot file processing, output staging, metadata handling, and the decision not to invent custom chunking. See [ADR-007: Cross-Language Compatibility and Test Vector Strategy](ADR-007-CROSS-LANGUAGE-COMPATIBILITY-AND-TEST-VECTORS.md) for layered testing, deterministic vectors, and interoperability requirements. See [ADR-008: Cryptographic Dependency and Software Supply-Chain Policy](ADR-008-CRYPTOGRAPHIC-DEPENDENCY-AND-SUPPLY-CHAIN-POLICY.md) for dependency admission, pinning, vulnerability response, browser delivery, and release-integrity requirements. See [ADR-009: Implementation Architecture and Repository Structure](ADR-009-IMPLEMENTATION-ARCHITECTURE-AND-REPOSITORY-STRUCTURE.md) for module boundaries, shared test-vector contracts, and separation of practical encryption from research-only experiments. See [ADR-010: Test Vector Schema and Validation Framework](ADR-010-TEST-VECTOR-SCHEMA-AND-VALIDATION-FRAMEWORK.md) for the JSON Schema record format, upstream provenance requirements, and initial AES-GCM corpus. See [ADR-011: Automated Test Infrastructure](ADR-011-AUTOMATED-TEST-INFRASTRUCTURE.md) for the Python corpus validator, primitive-vector tests, and GitHub Actions CI. See [ADR-012: Strict Envelope Parser and Serialization Tests](ADR-012-STRICT-ENVELOPE-PARSER-AND-SERIALIZATION-TESTS.md) for the initial random-key structural parser, serializer, canonical transport codec, and shared fixtures. See [ADR-013: Argon2id Password KDF Profile](ADR-013-ARGON2ID-PASSWORD-KDF-PROFILE.md) for the fixed research KDF profile and password-mode activation gates.
 
-These decisions do not freeze the final message format, exact KDF parameters, browser dependency, nonce lifecycle, file-size limits, streaming design, or production security status.
+These decisions do not freeze the final message format, browser KDF dependency, nonce lifecycle, file-size limits, streaming design, or production security status. The Argon2id research parameters are defined in ADR-013 but remain disabled pending implementation review and cross-language validation.
 
 ## 6. Research foundation
 
