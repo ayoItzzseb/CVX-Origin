@@ -11,8 +11,8 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 - [x] Draft CVX-1 specification.
 - [x] Draft message format proposal.
 - [x] Establish contribution and security guidance.
-- [ ] Define a formal threat model.
-- [ ] Select a project license.
+- [x] Draft the initial threat model.
+- [x] Select Apache License 2.0.
 
 **Exit criteria:** Scope, terminology, threat model, and research questions are reviewed and stable enough for candidate research.
 
@@ -20,10 +20,11 @@ This roadmap is deliberately evidence-driven. Completing an implementation miles
 
 **Status: Planned**
 
-- [ ] Review established cryptographic design principles.
-- [ ] Define the intended security model.
+- [x] Publish the initial cryptographic research foundation.
+- [ ] Review established cryptographic design principles in depth.
+- [ ] Refine the intended security model against the threat model.
 - [ ] Study relevant known attacks and failure modes.
-- [ ] Document candidate design hypotheses.
+- [ ] Document candidate design hypotheses only after comparative research.
 - [ ] Obtain feedback from people with cryptography expertise.
 - [ ] Record why a custom primitive is justified, or revise the scope if it is not.
 
