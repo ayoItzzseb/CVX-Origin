@@ -1,0 +1,203 @@
+<div align="center">
+
+# CVX: Origin
+
+### Researching an original cryptographic construction
+
+**CVX-1 · Experimental specification · Version 0.1.0**
+
+[![Status](https://img.shields.io/badge/status-research--only-orange)](#security-status)
+[![Specification](https://img.shields.io/badge/specification-0.1.0-purple)](docs/CVX-1-SPEC.md)
+[![Platform](https://img.shields.io/badge/implementations-Python%20%7C%20Browser-blue)](#planned-implementations)
+
+CVX: Origin is an open research project exploring the design of an original encryption construction and a portable message format, with planned Python and browser implementations.
+
+</div>
+
+> [!WARNING]
+> **CVX-1 is experimental research, not a secure encryption product.** No original cipher has been finalized, independently analyzed, or demonstrated secure. Do not use CVX-1 or any prototype derived from this repository to protect passwords, personal information, confidential files, or other sensitive data. Use established, independently reviewed cryptography for real security needs.
+
+---
+
+## Overview
+
+The purpose of CVX: Origin is to investigate whether a new cryptographic construction can be specified, implemented consistently, tested rigorously, and reviewed publicly.
+
+This repository is the research home for:
+
+- The evolving CVX-1 technical specification.
+- Research notes and design decisions.
+- A portable, versioned ciphertext envelope.
+- A Python reference implementation (planned).
+- A standalone browser implementation and decryptor (planned).
+- Reproducible test vectors and cross-language compatibility tests.
+- Security analysis and independent review.
+
+**Originality is the research goal. Demonstrable security is a release requirement.**
+
+A new name, complex-looking transformations, successful self-tests, or an ability to decrypt one's own output are not evidence of cryptographic security.
+
+## Project status
+
+<details>
+<summary><strong>Current status: specification and research foundation</strong></summary>
+
+| Area | Status |
+|---|---|
+| Project scope and goals | Defined |
+| Initial architecture proposal | Draft |
+| CVX-1 specification | Draft 0.1.0 |
+| Binary message format | Proposed, not frozen |
+| Original cipher construction | Not designed or selected |
+| Python implementation | Not started |
+| Browser implementation | Not started |
+| Cross-language test vectors | Not started |
+| Independent cryptanalysis | Not started |
+| Production security approval | Not granted |
+
+</details>
+
+## Design principles
+
+1. **Security before novelty.** A design must earn confidence through analysis, not marketing.
+2. **Open specification.** The format, assumptions, limitations, and design changes should be documented.
+3. **Reproducibility.** Independent implementations must agree on test vectors and message interpretation.
+4. **Compatibility.** Python and browser implementations should exchange the same message format.
+5. **Safe defaults.** Experimental functionality must be clearly separated from established encryption.
+6. **No unsupported claims.** The project will not claim that CVX is unbreakable, military-grade, or secure without evidence.
+
+## Architecture under investigation
+
+The current proposal separates the system into independently testable components:
+
+- **Password handling:** define password encoding and input limits.
+- **Key derivation:** investigate a reviewed password-based KDF and parameter policy.
+- **Experimental core:** research an original construction. This component is not yet defined.
+- **Authentication:** require integrity protection and reject modified messages before releasing plaintext.
+- **Serialization:** define a versioned, unambiguous message envelope.
+- **Implementations:** keep the Python and JavaScript implementations behaviorally consistent.
+
+The initial research notes discuss Argon2id for password-based key derivation and separate authentication keys. These are candidate integration choices, not a frozen CVX-1 requirement. The exact construction, nonce requirements, key schedule, parameter encoding, and security model remain open design questions.
+
+## Message format concept
+
+The project intends to support a recognizable text wrapper that can be copied between applications:
+
+```text
+-----BEGIN CIPHERVAULT CVX-----
+
+Version: 1
+Algorithm: CVX-1
+Encoding: Base64
+
+<BASE64_PAYLOAD>
+
+-----END CIPHERVAULT CVX-----
+```
+
+This is an illustrative envelope only. It is not yet a finalized interoperable format. See [the format proposal](docs/FORMAT.md) before implementing a parser.
+
+Base64 is a transport encoding, not encryption.
+
+## Planned implementations
+
+### Python reference implementation
+
+The Python implementation will serve as an auditable reference for parsing, serialization, test vectors, and (once a candidate construction exists) encryption and decryption behavior.
+
+### Standalone browser tool
+
+The planned browser tool will let people inspect and decrypt compatible CVX messages without installing CipherVault. The design goal is local processing: plaintext and passwords should remain in the browser and should not be sent to a server.
+
+Neither implementation should expose experimental CVX as suitable for protecting sensitive information.
+
+## Roadmap
+
+The roadmap is research-gated. Later phases depend on evidence from earlier phases, not just completion of code.
+
+| Phase | Goal | Status |
+|---|---|---|
+| 1. Foundation | Repository, scope, specification, threat-model outline | In progress |
+| 2. Research | Study candidate constructions, assumptions, and known attacks | Planned |
+| 3. Candidate evaluation | Compare designs and obtain specialist feedback | Planned |
+| 4. Python prototype | Build a reference harness and serialization tests | Planned |
+| 5. Browser prototype | Build a compatible local browser implementation | Planned |
+| 6. Compatibility | Publish cross-language test vectors and parser tests | Planned |
+| 7. Security review | Independent cryptanalysis and implementation review | Planned |
+| 8. Integration | Optional experimental integration with CipherVault | Planned |
+| 9. Release decision | Decide whether evidence supports a stable release | Not scheduled |
+
+### Release milestones
+
+- **0.1.x — Foundation:** scope, terminology, threat model, format proposal, and research notes.
+- **0.2.x — Candidate research:** documented candidate designs and analysis.
+- **0.3.x — Prototype:** non-production reference harness and test vectors.
+- **0.4.x — Compatibility:** Python/browser interoperability.
+- **0.5.x — Review:** external analysis and remediation.
+- **1.0.0 — Release consideration:** only if a candidate has a defensible security argument, independent review, stable specification, and implementation evidence. A 1.0 release is not guaranteed.
+
+## Repository structure
+
+```text
+CVX-Origin/
+├── .github/
+│   └── ISSUE_TEMPLATE/
+│       ├── bug_report.md
+│       └── research_proposal.md
+├── docs/
+│   ├── CVX-1-SPEC.md
+│   ├── FORMAT.md
+│   ├── ROADMAP.md
+│   └── SECURITY.md
+├── python/                 # Planned reference implementation
+├── browser/                # Planned standalone browser tool
+├── test-vectors/           # Planned public test vectors
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── README.md
+└── .gitignore
+```
+
+## Getting involved
+
+At this early stage, the most useful contributions are:
+
+- Reviewing terminology and specification clarity.
+- Identifying missing threat-model assumptions.
+- Finding ambiguity in the proposed message format.
+- Suggesting relevant academic papers and established cryptographic references.
+- Reviewing test strategy and cross-language requirements.
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Design proposals should explain assumptions, expected security properties, known limitations, and how the proposal could be falsified or attacked.
+
+## Security status
+
+CVX-1 has **no established security level**. It has not been selected as a complete cipher, formally analyzed, independently cryptanalyzed, or approved for production use.
+
+Do not submit real secrets, credentials, private keys, or sensitive personal data to experimental builds. Do not rely on CVX to secure communications.
+
+For established protection today, use a well-reviewed standard implementation such as AES-GCM or another appropriate authenticated-encryption scheme, with a properly designed key-management process.
+
+See [SECURITY.md](docs/SECURITY.md) for the project's security policy and reporting guidance.
+
+## Documentation
+
+- [CVX-1 technical specification](docs/CVX-1-SPEC.md)
+- [Message format proposal](docs/FORMAT.md)
+- [Development roadmap](docs/ROADMAP.md)
+- [Security policy](docs/SECURITY.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## License
+
+A repository license has not yet been selected. Until one is added, do not assume that the contents are available for unrestricted reuse, redistribution, or modification. A license decision should be made before accepting external code contributions.
+
+---
+
+<div align="center">
+
+**CVX: Origin**  
+*An open research effort by CipherVault.*
+
+</div>
