@@ -35,6 +35,9 @@ jobs:
       - name: Run browser KDF input and shared-vector tests
         run: npm test --prefix browser-research
 
+      - name: Run real Chromium Argon2id Worker test
+        run: npm run test:browser --prefix browser-research
+
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
