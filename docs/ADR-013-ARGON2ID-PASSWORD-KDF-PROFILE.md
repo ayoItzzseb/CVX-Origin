@@ -152,13 +152,18 @@ Passing these tests demonstrates conformance to the published cases only. It is 
 - [x] Define exact password-to-UTF-8 conversion and input-size policy.
 - [x] Define profile ID `0x01` as a fixed profile, not caller-selected parameters.
 - [ ] Review and pin the Python runtime dependency and complete transitive lock.
-- [ ] Implement the Python Argon2id adapter with capability checks.
+- [x] Implement the Python Argon2id adapter with capability checks, strict password input validation, and single-operation concurrency control.
 - [ ] Identify and approve a browser Argon2id dependency under ADR-008, or keep browser password mode unavailable.
 - [ ] Benchmark browser and Python memory, latency, and concurrency behavior.
-- [ ] Import or independently generate and verify Argon2id known-answer vectors.
+- [x] Add an ADR-013 fixed-profile test vector cross-checked using Python cryptography 46.0.4 and argon2-cffi 25.1.0.
+- [ ] Re-run the vector against the pinned repository cryptography dependency in CI and independently review vector provenance.
 - [ ] Publish shared Python/browser KDF vectors and cross-language tests.
 - [ ] Add password-mode envelope parser and application tests without enabling production use.
 - [ ] Obtain independent implementation review before enabling profile ID `0x01`.
+
+## 10A. Initial Python adapter status
+
+The Python research adapter is implemented in `python/src/cvx_origin/kdf.py`. It enforces strict UTF-8 conversion, rejects empty passwords and inputs above 1,024 encoded bytes, accepts only 16-byte salts, and fixes Argon2id version 19 with 65,536 KiB memory, 3 iterations, 4 lanes, and 32-byte output. It lazily checks backend capability, fails closed when Argon2id is unavailable, and refuses overlapping in-process derivations. The shared test corpus contains one fixed-profile output cross-checked by two separate Python implementations. This is an implementation milestone, not approval to enable password mode: browser implementation, pinned-runtime CI verification, performance/resource benchmarking, full dependency lock, independent review, and cross-language vectors remain outstanding.
 
 ## 11. References
 
